@@ -1,3 +1,4 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: MultiMail 0.1.0\n"
@@ -8,6 +9,12 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: scripts/generate-plugin-translations.py\n"
+
+#. translators: 1: submitted value, 2: field label
+#: wc-multimail/wc-multimail.php
+#, php-format
+msgid "\"%1$s\" is not a valid email address for %2$s. The previous value was kept."
+msgstr ""
 
 #: wc-multimail/wc-multimail.php:141
 msgid "Admin"

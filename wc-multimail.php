@@ -2,7 +2,7 @@
 /**
  * Plugin Name: MultiMail
  * Description: Email plugin
- * Version: 0.1.0b1
+ * Version: 0.1.0b2
  * Author: Jv Secate
  * Text Domain: wc-multimail
  * Domain Path: /languages
@@ -32,9 +32,11 @@ function wc_multimail_env( $key, $default = '' ) {
 }
 
 function wc_multimail_default_settings() {
+	// Empty values inherit MAIL_FROM_* or the site defaults at send time, so saving
+	// the form never freezes environment values into the database.
 	return array(
-		'global_from_name'    => wc_multimail_env( 'MAIL_FROM_NAME', get_bloginfo( 'name', 'display' ) ),
-		'global_from_address' => wc_multimail_env( 'MAIL_FROM_ADDRESS', get_option( 'admin_email' ) ),
+		'global_from_name'    => '',
+		'global_from_address' => '',
 		'emails'              => array(),
 	);
 }
@@ -48,6 +50,27 @@ function wc_multimail_get_settings() {
 	return wp_parse_args( $settings, wc_multimail_default_settings() );
 }
 
+function wc_multimail_sanitize_email_field( $value, $previous, $label ) {
+	$value = trim( (string) $value );
+	if ( '' === $value ) {
+		return '';
+	}
+
+	$email = sanitize_email( $value );
+	if ( '' !== $email && is_email( $email ) ) {
+		return $email;
+	}
+
+	add_settings_error(
+		WCMULTIMAIL_OPTION,
+		'invalid_email_' . md5( $label ),
+		/* translators: 1: submitted value, 2: field label */
+		sprintf( __( '"%1$s" is not a valid email address for %2$s. The previous value was kept.', 'wc-multimail' ), $value, $label )
+	);
+
+	return (string) $previous;
+}
+
 function wc_multimail_sanitize_settings( $input ) {
 	$sanitized = wc_multimail_default_settings();
 
@@ -55,9 +78,13 @@ function wc_multimail_sanitize_settings( $input ) {
 		return $sanitized;
 	}
 
-	$sanitized['global_from_name']    = isset( $input['global_from_name'] ) ? sanitize_text_field( wp_unslash( $input['global_from_name'] ) ) : $sanitized['global_from_name'];
-	$sanitized['global_from_address'] = isset( $input['global_from_address'] ) ? sanitize_email( wp_unslash( $input['global_from_address'] ) ) : $sanitized['global_from_address'];
-	$sanitized['emails']              = array();
+	// options.php already unslashes the submitted value.
+	$previous = wc_multimail_get_settings();
+
+	$sanitized['global_from_name']    = isset( $input['global_from_name'] ) ? sanitize_text_field( $input['global_from_name'] ) : '';
+	$sanitized['global_from_address'] = isset( $input['global_from_address'] )
+		? wc_multimail_sanitize_email_field( $input['global_from_address'], $previous['global_from_address'], __( 'Global sender defaults', 'wc-multimail' ) )
+		: '';
 
 	if ( ! empty( $input['emails'] ) && is_array( $input['emails'] ) ) {
 		foreach ( $input['emails'] as $email_id => $email_settings ) {
@@ -67,10 +94,18 @@ function wc_multimail_sanitize_settings( $input ) {
 				continue;
 			}
 
-			$sanitized['emails'][ $email_id ] = array(
-				'from_name'    => isset( $email_settings['from_name'] ) ? sanitize_text_field( wp_unslash( $email_settings['from_name'] ) ) : '',
-				'from_address' => isset( $email_settings['from_address'] ) ? sanitize_email( wp_unslash( $email_settings['from_address'] ) ) : '',
-			);
+			$from_name    = isset( $email_settings['from_name'] ) ? sanitize_text_field( $email_settings['from_name'] ) : '';
+			$from_address = isset( $email_settings['from_address'] )
+				? wc_multimail_sanitize_email_field( $email_settings['from_address'], $previous['emails'][ $email_id ]['from_address'] ?? '', $email_id )
+				: '';
+
+			// Only store rows that actually override something.
+			if ( '' !== $from_name || '' !== $from_address ) {
+				$sanitized['emails'][ $email_id ] = array(
+					'from_name'    => $from_name,
+					'from_address' => $from_address,
+				);
+			}
 		}
 	}
 
@@ -150,7 +185,7 @@ function wc_multimail_get_global_from_name() {
 		return $settings['global_from_name'];
 	}
 
-	return wc_multimail_env( 'MAIL_FROM_NAME', get_bloginfo( 'name', 'display' ) );
+	return wc_multimail_env( 'MAIL_FROM_NAME', '' );
 }
 
 function wc_multimail_get_global_from_address() {
@@ -159,7 +194,7 @@ function wc_multimail_get_global_from_address() {
 		return $settings['global_from_address'];
 	}
 
-	return wc_multimail_env( 'MAIL_FROM_ADDRESS', get_option( 'admin_email' ) );
+	return wc_multimail_env( 'MAIL_FROM_ADDRESS', '' );
 }
 
 function wc_multimail_get_sender_name_for_email( $email, $fallback_name ) {
@@ -226,11 +261,13 @@ add_action( 'phpmailer_init', function ( $phpmailer ) {
 } );
 
 add_filter( 'wp_mail_from', function ( $from ) {
-	return wc_multimail_get_global_from_address() ?: wc_multimail_env( 'MAIL_FROM_ADDRESS', $from );
+	$global = wc_multimail_get_global_from_address();
+	return '' !== $global ? $global : $from;
 } );
 
 add_filter( 'wp_mail_from_name', function ( $name ) {
-	return wc_multimail_get_global_from_name() ?: wc_multimail_env( 'MAIL_FROM_NAME', $name );
+	$global = wc_multimail_get_global_from_name();
+	return '' !== $global ? $global : $name;
 } );
 
 add_filter( 'woocommerce_email_from_name', function ( $from_name, $email ) {
@@ -268,14 +305,16 @@ function wc_multimail_render_settings_page() {
 		return;
 	}
 
-	$settings = wc_multimail_get_settings();
-	$emails   = wc_multimail_get_registered_emails();
+	$settings          = wc_multimail_get_settings();
+	$emails            = wc_multimail_get_registered_emails();
+	$default_name      = wc_multimail_env( 'MAIL_FROM_NAME', get_bloginfo( 'name', 'display' ) );
+	$default_address   = wc_multimail_env( 'MAIL_FROM_ADDRESS', '' );
+	$inherited_name    = '' !== $settings['global_from_name'] ? $settings['global_from_name'] : $default_name;
+	$inherited_address = '' !== $settings['global_from_address'] ? $settings['global_from_address'] : $default_address;
 	?>
 	<div class="wrap">
 		<h1>WC MultiMail</h1>
 		<p><?php esc_html_e( 'Set the sender name and sender email globally, or override them per WooCommerce transactional email.', 'wc-multimail' ); ?></p>
-
-		<?php settings_errors(); ?>
 
 		<form method="post" action="options.php">
 			<?php settings_fields( 'wc_multimail_settings_group' ); ?>
@@ -284,11 +323,11 @@ function wc_multimail_render_settings_page() {
 			<table class="form-table" role="presentation">
 				<tr>
 					<th scope="row"><label for="wc_multimail_global_from_name"><?php esc_html_e( 'From name', 'wc-multimail' ); ?></label></th>
-					<td><input name="<?php echo esc_attr( WCMULTIMAIL_OPTION ); ?>[global_from_name]" id="wc_multimail_global_from_name" type="text" class="regular-text" value="<?php echo esc_attr( $settings['global_from_name'] ); ?>" /></td>
+					<td><input name="<?php echo esc_attr( WCMULTIMAIL_OPTION ); ?>[global_from_name]" id="wc_multimail_global_from_name" type="text" class="regular-text" value="<?php echo esc_attr( $settings['global_from_name'] ); ?>" placeholder="<?php echo esc_attr( $default_name ); ?>" /></td>
 				</tr>
 				<tr>
 					<th scope="row"><label for="wc_multimail_global_from_address"><?php esc_html_e( 'From email', 'wc-multimail' ); ?></label></th>
-					<td><input name="<?php echo esc_attr( WCMULTIMAIL_OPTION ); ?>[global_from_address]" id="wc_multimail_global_from_address" type="email" class="regular-text" value="<?php echo esc_attr( $settings['global_from_address'] ); ?>" /></td>
+					<td><input name="<?php echo esc_attr( WCMULTIMAIL_OPTION ); ?>[global_from_address]" id="wc_multimail_global_from_address" type="email" class="regular-text" value="<?php echo esc_attr( $settings['global_from_address'] ); ?>" placeholder="<?php echo esc_attr( $default_address ); ?>" /></td>
 				</tr>
 			</table>
 
@@ -321,10 +360,10 @@ function wc_multimail_render_settings_page() {
 								<td><?php echo esc_html( $audience ); ?></td>
 								<td><?php echo esc_html( $email['class'] ); ?></td>
 								<td>
-									<input type="text" class="regular-text" name="<?php echo esc_attr( WCMULTIMAIL_OPTION . '[emails][' . $email_id . '][from_name]' ); ?>" value="<?php echo esc_attr( $override['from_name'] ); ?>" />
+									<input type="text" class="regular-text" name="<?php echo esc_attr( WCMULTIMAIL_OPTION . '[emails][' . $email_id . '][from_name]' ); ?>" value="<?php echo esc_attr( $override['from_name'] ); ?>" placeholder="<?php echo esc_attr( $inherited_name ); ?>" />
 								</td>
 								<td>
-									<input type="email" class="regular-text" name="<?php echo esc_attr( WCMULTIMAIL_OPTION . '[emails][' . $email_id . '][from_address]' ); ?>" value="<?php echo esc_attr( $override['from_address'] ); ?>" />
+									<input type="email" class="regular-text" name="<?php echo esc_attr( WCMULTIMAIL_OPTION . '[emails][' . $email_id . '][from_address]' ); ?>" value="<?php echo esc_attr( $override['from_address'] ); ?>" placeholder="<?php echo esc_attr( $inherited_address ); ?>" />
 								</td>
 							</tr>
 						<?php endforeach; ?>

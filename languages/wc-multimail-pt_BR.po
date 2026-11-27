@@ -1,15 +1,22 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: MultiMail 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-24 00:00-0300\n"
 "PO-Revision-Date: 2026-08-24 00:00-0300\n"
+"Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: scripts/generate-plugin-translations.py\n"
-"Language: pt_BR\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Generator: scripts/generate-plugin-translations.py\n"
+
+#. translators: 1: submitted value, 2: field label
+#: wc-multimail/wc-multimail.php
+#, php-format
+msgid "\"%1$s\" is not a valid email address for %2$s. The previous value was kept."
+msgstr "\"%1$s\" não é um endereço de e-mail válido para %2$s. O valor anterior foi mantido."
 
 #: wc-multimail/wc-multimail.php:141
 msgid "Admin"
