@@ -32,10 +32,6 @@ msgstr ""
 msgid "Email"
 msgstr ""
 
-#: wc-multimail/wc-multimail.php
-msgid "Email plugin"
-msgstr ""
-
 #: wc-multimail/wc-multimail.php:289 wc-multimail/wc-multimail.php:307
 msgid "From email"
 msgstr ""
@@ -70,6 +66,10 @@ msgstr ""
 
 #: wc-multimail/wc-multimail.php:275
 msgid "Set the sender name and sender email globally, or override them per WooCommerce transactional email."
+msgstr ""
+
+#: wc-multimail/wc-multimail.php
+msgid "Sets the sender name and address for WordPress and WooCommerce emails, with optional SMTP transport configured from the environment."
 msgstr ""
 
 #: wc-multimail/wc-multimail.php:298

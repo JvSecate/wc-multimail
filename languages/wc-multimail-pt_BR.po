@@ -34,10 +34,6 @@ msgstr "Cliente"
 msgid "Email"
 msgstr "E-mail"
 
-#: wc-multimail/wc-multimail.php
-msgid "Email plugin"
-msgstr "Plugin de e-mail"
-
 #: wc-multimail/wc-multimail.php:289 wc-multimail/wc-multimail.php:307
 msgid "From email"
 msgstr "E-mail do remetente"
@@ -73,6 +69,10 @@ msgstr "Enviado para"
 #: wc-multimail/wc-multimail.php:275
 msgid "Set the sender name and sender email globally, or override them per WooCommerce transactional email."
 msgstr "Defina globalmente o nome e o e-mail do remetente ou substitua-os por e-mail transacional do WooCommerce."
+
+#: wc-multimail/wc-multimail.php
+msgid "Sets the sender name and address for WordPress and WooCommerce emails, with optional SMTP transport configured from the environment."
+msgstr "Define o nome e o endereço do remetente dos e-mails do WordPress e do WooCommerce, com transporte SMTP opcional configurado pelo ambiente."
 
 #: wc-multimail/wc-multimail.php:298
 msgid "WooCommerce is not available yet, so no transactional email list can be shown."

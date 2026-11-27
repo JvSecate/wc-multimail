@@ -1,9 +1,12 @@
 <?php
 /**
  * Plugin Name: MultiMail
- * Description: Email plugin
- * Version: 0.1.0b2
+ * Description: Sets the sender name and address for WordPress and WooCommerce emails, with optional SMTP transport configured from the environment.
+ * Version: 0.1.0b3
  * Author: Jv Secate
+ * Requires at least: 6.0
+ * Requires PHP: 8.0
+ * License: GPL-2.0-or-later
  * Text Domain: wc-multimail
  * Domain Path: /languages
  */
@@ -12,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 
 define( 'WCMULTIMAIL_OPTION', 'wc_multimail_settings' );
 
-add_action( 'plugins_loaded', function () {
+add_action( 'init', function () {
 	load_plugin_textdomain( 'wc-multimail', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 }, 0 );
 
@@ -137,9 +140,10 @@ function wc_multimail_get_registered_emails() {
 		}
 
 		$registered[ $email->id ] = array(
-			'id'    => $email->id,
-			'class' => get_class( $email ),
-			'title' => $title,
+			'id'       => $email->id,
+			'class'    => get_class( $email ),
+			'title'    => $title,
+			'audience' => wc_multimail_get_email_audience_label( $email ),
 		);
 	}
 
@@ -165,18 +169,12 @@ function wc_multimail_get_email_override( $email_id ) {
 	);
 }
 
-function wc_multimail_get_email_audience_label( $email_id ) {
-	$email_id = sanitize_key( $email_id );
-
-	if ( 0 === strpos( $email_id, 'customer_' ) || in_array( $email_id, array( 'customer_new_account', 'customer_note', 'customer_invoice', 'customer_reset_password', 'customer_abandoned_cart_recovery', 'customer_review_request', 'customer_verify_email', 'customer_fulfillment_deleted', 'customer_pos_completed_order', 'customer_pos_refunded_order' ), true ) ) {
-		return __( 'Customer', 'wc-multimail' );
+function wc_multimail_get_email_audience_label( $email ) {
+	if ( method_exists( $email, 'is_customer_email' ) ) {
+		return $email->is_customer_email() ? __( 'Customer', 'wc-multimail' ) : __( 'Admin', 'wc-multimail' );
 	}
 
-	if ( in_array( $email_id, array( 'new_order', 'cancelled_order', 'failed_order', 'admin_payment_gateway_enabled', 'low_stock', 'no_stock' ), true ) ) {
-		return __( 'Admin', 'wc-multimail' );
-	}
-
-	return __( 'Other', 'wc-multimail' );
+	return 0 === strpos( (string) $email->id, 'customer_' ) ? __( 'Customer', 'wc-multimail' ) : __( 'Other', 'wc-multimail' );
 }
 
 function wc_multimail_get_global_from_name() {
@@ -292,8 +290,8 @@ add_action( 'admin_init', function () {
 
 add_action( 'admin_menu', function () {
 	add_options_page(
-		'WC MultiMail',
-		'WC MultiMail',
+		__( 'MultiMail', 'wc-multimail' ),
+		__( 'MultiMail', 'wc-multimail' ),
 		'manage_options',
 		'wc-multimail',
 		'wc_multimail_render_settings_page'
@@ -313,7 +311,7 @@ function wc_multimail_render_settings_page() {
 	$inherited_address = '' !== $settings['global_from_address'] ? $settings['global_from_address'] : $default_address;
 	?>
 	<div class="wrap">
-		<h1>WC MultiMail</h1>
+		<h1><?php echo esc_html( get_admin_page_title() ); ?></h1>
 		<p><?php esc_html_e( 'Set the sender name and sender email globally, or override them per WooCommerce transactional email.', 'wc-multimail' ); ?></p>
 
 		<form method="post" action="options.php">
@@ -350,14 +348,13 @@ function wc_multimail_render_settings_page() {
 					<tbody>
 						<?php foreach ( $emails as $email_id => $email ) :
 							$override = wc_multimail_get_email_override( $email_id );
-							$audience = wc_multimail_get_email_audience_label( $email_id );
 							?>
 							<tr>
 								<td>
 									<strong><?php echo esc_html( $email_id ); ?></strong><br />
 									<?php echo esc_html( $email['title'] ? $email['title'] : $email_id ); ?>
 								</td>
-								<td><?php echo esc_html( $audience ); ?></td>
+								<td><?php echo esc_html( $email['audience'] ); ?></td>
 								<td><?php echo esc_html( $email['class'] ); ?></td>
 								<td>
 									<input type="text" class="regular-text" name="<?php echo esc_attr( WCMULTIMAIL_OPTION . '[emails][' . $email_id . '][from_name]' ); ?>" value="<?php echo esc_attr( $override['from_name'] ); ?>" placeholder="<?php echo esc_attr( $inherited_name ); ?>" />
