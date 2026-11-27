@@ -2,7 +2,7 @@
 /**
  * Plugin Name: MultiMail
  * Description: Email plugin
- * Version: 0.1.0
+ * Version: 0.1.0b1
  * Author: Jv Secate
  * Text Domain: wc-multimail
  * Domain Path: /languages
@@ -195,33 +195,34 @@ function wc_multimail_get_sender_address_for_email( $email, $fallback_address ) 
 }
 
 add_action( 'phpmailer_init', function ( $phpmailer ) {
-	$transport = strtolower( wc_multimail_env( 'MAIL_TRANSPORT', 'mailpit' ) );
-
-	$phpmailer->isSMTP();
+	$transport = strtolower( trim( wc_multimail_env( 'MAIL_TRANSPORT', '' ) ) );
 
 	if ( 'resend' === $transport || 'smtp' === $transport ) {
-		$port   = (int) wc_multimail_env( 'SMTP_PORT', '587' );
-		$secure  = wc_multimail_env( 'SMTP_SECURE', 'tls' );
-		$host    = wc_multimail_env( 'SMTP_HOST', 'smtp.resend.com' );
-		$user    = wc_multimail_env( 'SMTP_USERNAME', 'resend' );
-		$pass    = wc_multimail_env( 'SMTP_PASSWORD', '' );
+		$secure = strtolower( trim( wc_multimail_env( 'SMTP_SECURE', 'tls' ) ) );
+		$pass   = wc_multimail_env( 'SMTP_PASSWORD', '' );
 
-		$phpmailer->Host       = $host;
-		$phpmailer->Port       = $port;
-		$phpmailer->SMTPAuth   = true;
-		$phpmailer->Username   = $user;
-		$phpmailer->Password   = $pass;
-		$phpmailer->SMTPSecure = 'none' === strtolower( $secure ) ? '' : $secure;
+		$phpmailer->isSMTP();
+		$phpmailer->Host        = wc_multimail_env( 'SMTP_HOST', 'smtp.resend.com' );
+		$phpmailer->Port        = (int) wc_multimail_env( 'SMTP_PORT', '587' );
+		$phpmailer->SMTPAuth    = '' !== $pass;
+		$phpmailer->Username    = wc_multimail_env( 'SMTP_USERNAME', 'resend' );
+		$phpmailer->Password    = $pass;
+		$phpmailer->SMTPSecure  = in_array( $secure, array( 'tls', 'ssl' ), true ) ? $secure : '';
 		$phpmailer->SMTPAutoTLS = '' !== $phpmailer->SMTPSecure;
 
 		return;
 	}
 
-	$phpmailer->Host        = wc_multimail_env( 'MAILCATCHER_HOST', wc_multimail_env( 'MAILPIT_HOST', 'mailpit' ) );
-	$phpmailer->Port        = (int) wc_multimail_env( 'MAILCATCHER_PORT', wc_multimail_env( 'MAILPIT_PORT', '1025' ) );
-	$phpmailer->SMTPAuth    = false;
-	$phpmailer->SMTPSecure  = '';
-	$phpmailer->SMTPAutoTLS = false;
+	if ( 'mailpit' === $transport || 'mailcatcher' === $transport ) {
+		$phpmailer->isSMTP();
+		$phpmailer->Host        = wc_multimail_env( 'MAILCATCHER_HOST', wc_multimail_env( 'MAILPIT_HOST', 'mailpit' ) );
+		$phpmailer->Port        = (int) wc_multimail_env( 'MAILCATCHER_PORT', wc_multimail_env( 'MAILPIT_PORT', '1025' ) );
+		$phpmailer->SMTPAuth    = false;
+		$phpmailer->SMTPSecure  = '';
+		$phpmailer->SMTPAutoTLS = false;
+	}
+
+	// Any other value (or none): leave PHPMailer on the WordPress default transport.
 } );
 
 add_filter( 'wp_mail_from', function ( $from ) {
