@@ -1,0 +1,45 @@
+.wc-multimail .wc-multimail-status {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 10px;
+	font-size: 12px;
+	background: #f0f0f1;
+	color: #50575e;
+}
+
+.wc-multimail .wc-multimail-status-custom {
+	background: #d5e8f7;
+	color: #0a4b78;
+}
+
+.wc-multimail .wc-multimail-status-off,
+.wc-multimail .wc-multimail-status-inactive {
+	background: #f6e5e5;
+	color: #8a2424;
+}
+
+.wc-multimail .wc-multimail-list td {
+	vertical-align: top;
+}
+
+.wc-multimail .wc-multimail-placeholders {
+	margin: 8px 0 0;
+}
+
+.wc-multimail .wc-multimail-placeholders li {
+	margin: 0 0 6px;
+}
+
+.wc-multimail .wc-multimail-preview {
+	width: 100%;
+	max-width: 900px;
+	height: 640px;
+	border: 1px solid #c3c4c7;
+	background: #fff;
+}
+
+.wc-multimail .CodeMirror {
+	border: 1px solid #c3c4c7;
+	height: auto;
+	min-height: 320px;
+}

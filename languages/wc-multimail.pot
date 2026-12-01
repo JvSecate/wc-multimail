@@ -3,79 +3,803 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MultiMail 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-24 00:00-0300\n"
-"PO-Revision-Date: 2026-08-24 00:00-0300\n"
+"POT-Creation-Date: 2026-12-01 00:00-0300\n"
+"PO-Revision-Date: 2026-12-01 00:00-0300\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: scripts/generate-plugin-translations.py\n"
 
-#. translators: 1: submitted value, 2: field label
-#: wc-multimail/wc-multimail.php
+#: wc-multimail/wc-multimail.php:74
 #, php-format
 msgid "\"%1$s\" is not a valid email address for %2$s. The previous value was kept."
 msgstr ""
 
-#: wc-multimail/wc-multimail.php:141
-msgid "Admin"
-msgstr ""
-
-#: wc-multimail/wc-multimail.php:305
-msgid "Class"
-msgstr ""
-
-#: wc-multimail/wc-multimail.php:137
-msgid "Customer"
-msgstr ""
-
-#: wc-multimail/wc-multimail.php:303
-msgid "Email"
-msgstr ""
-
-#: wc-multimail/wc-multimail.php:289 wc-multimail/wc-multimail.php:307
-msgid "From email"
-msgstr ""
-
-#: wc-multimail/wc-multimail.php:285 wc-multimail/wc-multimail.php:306
-msgid "From name"
-msgstr ""
-
-#: wc-multimail/wc-multimail.php:282
+#: wc-multimail/includes/admin.php:273 wc-multimail/wc-multimail.php:97
 msgid "Global sender defaults"
 msgstr ""
 
-#: wc-multimail/wc-multimail.php:295
-msgid "Leave a field empty to inherit the global sender defaults."
-msgstr ""
-
-#: wc-multimail/wc-multimail.php
+#: wc-multimail/includes/admin.php:28 wc-multimail/includes/admin.php:29
 msgid "MultiMail"
 msgstr ""
 
-#: wc-multimail/wc-multimail.php:144
+#: wc-multimail/includes/admin.php:54
+msgid "Working…"
+msgstr ""
+
+#: wc-multimail/includes/admin.php:55
+msgid "Request failed. Try again."
+msgstr ""
+
+#: wc-multimail/includes/admin.php:56
+msgid "Remove the custom subject, body and sender for this email and go back to the original?"
+msgstr ""
+
+#: wc-multimail/includes/admin.php:57
+msgid "Replace the current subject and body with the starter template?"
+msgstr ""
+
+#: wc-multimail/includes/admin.php:110
+msgid "Plugin not active"
+msgstr ""
+
+#: wc-multimail/includes/admin.php:114
+msgid "Not sent"
+msgstr ""
+
+#: wc-multimail/includes/admin.php:118
+msgid "Turned off in WooCommerce"
+msgstr ""
+
+#: wc-multimail/includes/admin.php:122
+msgid "Custom HTML"
+msgstr ""
+
+#: wc-multimail/includes/admin.php:125
+msgid "Original"
+msgstr ""
+
+#: wc-multimail/includes/admin.php:130
+msgid "Customer"
+msgstr ""
+
+#: wc-multimail/includes/admin.php:134
+msgid "Admin"
+msgstr ""
+
+#: wc-multimail/includes/admin.php:137
 msgid "Other"
 msgstr ""
 
-#: wc-multimail/wc-multimail.php:334
-msgid "Save settings"
+#: wc-multimail/includes/admin.php:157
+msgid "Emails"
 msgstr ""
 
-#: wc-multimail/wc-multimail.php:304
+#: wc-multimail/includes/admin.php:158 wc-multimail/includes/admin.php:226
+msgid "Sender"
+msgstr ""
+
+#: wc-multimail/includes/admin.php:159
+msgid "Other emails detected"
+msgstr ""
+
+#: wc-multimail/includes/admin.php:184
+msgid "Email saved."
+msgstr ""
+
+#: wc-multimail/includes/admin.php:185
+msgid "The original email will be used again."
+msgstr ""
+
+#: wc-multimail/includes/admin.php:186
+msgid "The sender address was not valid and was not changed. The rest was saved."
+msgstr ""
+
+#: wc-multimail/includes/admin.php:200
+msgid "Every email the site can send. Emails marked Original are sent exactly as the plugin that owns them builds them. Open one to write your own HTML, change its subject or sender, or stop sending it."
+msgstr ""
+
+#: wc-multimail/includes/admin.php:201
+msgid "Payment plugins that add instructions to WooCommerce emails (PIX, boleto and similar) keep working: put the {order_details} placeholder in your HTML where the order table should appear."
+msgstr ""
+
+#: wc-multimail/includes/admin.php:214
+msgid "WooCommerce is not available, so its emails cannot be listed."
+msgstr ""
+
+#: wc-multimail/includes/admin.php:223
+msgid "Email"
+msgstr ""
+
+#: wc-multimail/includes/admin.php:224
 msgid "Sent to"
 msgstr ""
 
-#: wc-multimail/wc-multimail.php:275
-msgid "Set the sender name and sender email globally, or override them per WooCommerce transactional email."
+#: wc-multimail/includes/admin.php:225
+msgid "Status"
 msgstr ""
 
-#: wc-multimail/wc-multimail.php
-msgid "Sets the sender name and address for WordPress and WooCommerce emails, with optional SMTP transport configured from the environment."
+#: wc-multimail/includes/admin.php:252
+msgid "Default"
 msgstr ""
 
-#: wc-multimail/wc-multimail.php:298
-msgid "WooCommerce is not available yet, so no transactional email list can be shown."
+#: wc-multimail/includes/admin.php:256
+msgid "Edit"
 msgstr ""
 
-#: wc-multimail/wc-multimail.php:294
-msgid "WooCommerce transactional email overrides"
+#: wc-multimail/includes/admin.php:270
+msgid "Sender used by every email. Each email can override it on its own screen."
 msgstr ""
+
+#: wc-multimail/includes/admin.php:276 wc-multimail/includes/admin.php:372
+msgid "From name"
+msgstr ""
+
+#: wc-multimail/includes/admin.php:280 wc-multimail/includes/admin.php:376
+msgid "From email"
+msgstr ""
+
+#: wc-multimail/includes/admin.php:284
+msgid "Save settings"
+msgstr ""
+
+#: wc-multimail/includes/admin.php:293
+msgid "Emails sent by the site that MultiMail does not manage yet, recorded by subject only. Use this list to find what else the site sends."
+msgstr ""
+
+#: wc-multimail/includes/admin.php:295
+msgid "Nothing detected yet."
+msgstr ""
+
+#: wc-multimail/includes/admin.php:298 wc-multimail/includes/admin.php:380
+msgid "Subject"
+msgstr ""
+
+#: wc-multimail/includes/admin.php:298
+msgid "First seen"
+msgstr ""
+
+#: wc-multimail/includes/admin.php:311
+msgid "Clear list"
+msgstr ""
+
+#: wc-multimail/includes/admin.php:319 wc-multimail/includes/admin.php:450 wc-multimail/includes/admin.php:520
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: wc-multimail/includes/admin.php:333 wc-multimail/includes/admin.php:529
+msgid "Unknown email."
+msgstr ""
+
+#: wc-multimail/includes/admin.php:334 wc-multimail/includes/admin.php:344
+msgid "Back to the list"
+msgstr ""
+
+#: wc-multimail/includes/admin.php:350
+msgid "Status:"
+msgstr ""
+
+#: wc-multimail/includes/admin.php:351
+msgid "Sent to:"
+msgstr ""
+
+#: wc-multimail/includes/admin.php:353
+msgid "Leave subject and body empty to send the original email."
+msgstr ""
+
+#: wc-multimail/includes/admin.php:362
+msgid "Sending"
+msgstr ""
+
+#: wc-multimail/includes/admin.php:365
+msgid "This email cannot be turned off because users need it to sign in or recover access."
+msgstr ""
+
+#: wc-multimail/includes/admin.php:367
+msgid "Send this email"
+msgstr ""
+
+#: wc-multimail/includes/admin.php:383
+msgid "Placeholders work here too. HTML is not used in subjects."
+msgstr ""
+
+#: wc-multimail/includes/admin.php:387
+msgid "Layout"
+msgstr ""
+
+#: wc-multimail/includes/admin.php:390
+msgid "Inside the WooCommerce email header and footer"
+msgstr ""
+
+#: wc-multimail/includes/admin.php:391
+msgid "My HTML only (full control)"
+msgstr ""
+
+#: wc-multimail/includes/admin.php:396
+msgid "Heading"
+msgstr ""
+
+#: wc-multimail/includes/admin.php:399
+msgid "Big title in the WooCommerce header. Only used with the WooCommerce layout."
+msgstr ""
+
+#: wc-multimail/includes/admin.php:403
+msgid "Body (HTML)"
+msgstr ""
+
+#: wc-multimail/includes/admin.php:409
+msgid "Insert starter template"
+msgstr ""
+
+#: wc-multimail/includes/admin.php:412
+msgid "Your account cannot save unfiltered HTML, so scripts and unsafe tags are removed when saving."
+msgstr ""
+
+#: wc-multimail/includes/admin.php:417
+msgid "Placeholders"
+msgstr ""
+
+#: wc-multimail/includes/admin.php:419
+msgid "Click one to insert it at the cursor."
+msgstr ""
+
+#: wc-multimail/includes/admin.php:433
+msgid "Save email"
+msgstr ""
+
+#: wc-multimail/includes/admin.php:434 wc-multimail/includes/admin.php:441
+msgid "Preview"
+msgstr ""
+
+#: wc-multimail/includes/admin.php:435
+msgid "Send test to me"
+msgstr ""
+
+#: wc-multimail/includes/admin.php:436
+msgid "Restore original"
+msgstr ""
+
+#: wc-multimail/includes/admin.php:442
+msgid "Subject:"
+msgstr ""
+
+#: wc-multimail/includes/admin.php:443
+msgid "Uses sample data. The real email also carries real orders, links and codes."
+msgstr ""
+
+#: wc-multimail/includes/admin.php:444
+msgid "Email preview"
+msgstr ""
+
+#: wc-multimail/includes/admin.php:547
+msgid "No custom body: the original email is sent unchanged."
+msgstr ""
+
+#: wc-multimail/includes/admin.php:562
+msgid "Write a body first. Original emails cannot be sent as a test."
+msgstr ""
+
+#: wc-multimail/includes/admin.php:569
+msgid "Your user has no valid email address."
+msgstr ""
+
+#: wc-multimail/includes/admin.php:572
+msgid "Test"
+msgstr ""
+
+#: wc-multimail/includes/admin.php:589
+msgid "The test email could not be sent."
+msgstr ""
+
+#: wc-multimail/includes/admin.php:593
+#, php-format
+msgid "Test sent to %s."
+msgstr ""
+
+#: wc-multimail/includes/registry.php:14
+msgid "WooCommerce"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:15
+msgid "WordPress"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:16
+msgid "Two Factor"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:17
+msgid "Neat 2FA Handler"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:24
+msgid "Site name"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:25
+msgid "Site address"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:447 wc-multimail/includes/registry.php:45
+msgid "Username"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:46
+msgid "User email"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:47
+msgid "User display name"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:101
+msgid "Product"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:101
+msgid "Quantity"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:101
+msgid "Price"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:102 wc-multimail/includes/registry.php:358
+msgid "Sample product"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:108
+msgid "Order number"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:109
+msgid "Order date"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:110
+msgid "Order total"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:111
+msgid "Order status"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:112
+msgid "Order page address"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:113
+msgid "Payment method"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:114
+msgid "Shipping method"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:115
+msgid "Customer full name"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:116
+msgid "Billing first name"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:117
+msgid "Billing last name"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:118
+msgid "Billing email"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:119
+msgid "Billing phone"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:120
+msgid "Note left by the customer"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:121
+msgid "Order table (includes payment instructions added by payment plugins)"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:122
+msgid "Extra order information added by plugins"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:123
+msgid "Customer and address block"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:124
+msgid "Additional content set in the WooCommerce email settings"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:133
+msgid "Processing"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:188 wc-multimail/includes/registry.php:278
+msgid "Address to set the password"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:189
+msgid "Generated password (only when WooCommerce generates one)"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:190
+msgid "My account page address"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:197
+msgid "Your account on {site_name}"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:198 wc-multimail/includes/registry.php:210
+msgid "Hi {user_login},"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:199
+msgid "Thanks for creating an account on {site_name}."
+msgstr ""
+
+#: wc-multimail/includes/registry.php:200
+msgid "Set your new password"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:201
+msgid "Go to my account"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:204 wc-multimail/includes/registry.php:258
+msgid "Password reset address"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:209
+msgid "Password reset for {site_name}"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:211
+msgid "Someone asked to reset the password for your account. If this was not you, ignore this email."
+msgstr ""
+
+#: wc-multimail/includes/registry.php:212 wc-multimail/includes/registry.php:268 wc-multimail/includes/registry.php:439
+msgid "Choose a new password"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:219
+msgid "Note added to the order"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:220
+msgid "Your order left our warehouse."
+msgstr ""
+
+#: wc-multimail/includes/registry.php:224
+msgid "Update on your order #{order_number}"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:225
+msgid "Hi {billing_first_name},"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:226
+msgid "Here are the details of your order #{order_number}."
+msgstr ""
+
+#: wc-multimail/includes/registry.php:229
+msgid "[{site_name}] Order #{order_number}"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:230
+msgid "Order #{order_number} from {customer_name}."
+msgstr ""
+
+#: wc-multimail/includes/registry.php:253
+msgid "Password reset (WordPress login screen)"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:254
+msgid "Sent when someone asks for a password reset on the WordPress login screen."
+msgstr ""
+
+#: wc-multimail/includes/registry.php:259
+msgid "IP address that asked for the reset"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:265
+msgid "[{site_name}] Password reset"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:266 wc-multimail/includes/registry.php:311 wc-multimail/includes/registry.php:329
+msgid "Hi {display_name},"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:267
+msgid "Someone asked to reset the password for {user_login}. If this was not you, ignore this email."
+msgstr ""
+
+#: wc-multimail/includes/registry.php:273
+msgid "New user welcome"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:274
+msgid "Sent to a user created from the dashboard or by a plugin that uses the WordPress notification."
+msgstr ""
+
+#: wc-multimail/includes/registry.php:279
+msgid "Login address"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:285
+msgid "[{site_name}] Your account"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:286
+msgid "Welcome to {site_name}, {user_login}."
+msgstr ""
+
+#: wc-multimail/includes/registry.php:287
+msgid "Set your password"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:292
+msgid "New user notice to administrator"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:293
+msgid "Sent to the site administrator when a new user registers."
+msgstr ""
+
+#: wc-multimail/includes/registry.php:297
+msgid "[{site_name}] New user registration"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:298
+msgid "New user on {site_name}: {user_login} ({user_email})."
+msgstr ""
+
+#: wc-multimail/includes/registry.php:303
+msgid "Password changed notice"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:304
+msgid "Sent to a user after their password changes."
+msgstr ""
+
+#: wc-multimail/includes/registry.php:307 wc-multimail/includes/registry.php:322
+msgid "Site administrator email"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:310
+msgid "[{site_name}] Your password was changed"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:312
+msgid "The password for {user_login} was changed. If you did not do this, contact {admin_email}."
+msgstr ""
+
+#: wc-multimail/includes/registry.php:317
+msgid "Email address changed notice"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:318
+msgid "Sent to a user after their email address changes."
+msgstr ""
+
+#: wc-multimail/includes/registry.php:321
+msgid "New email address"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:328
+msgid "[{site_name}] Your email address was changed"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:330
+msgid "The email address for your account is now {new_email}. If you did not do this, contact {admin_email}."
+msgstr ""
+
+#: wc-multimail/includes/registry.php:335
+msgid "Password changed notice to administrator"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:336
+msgid "Sent to the site administrator when a user resets their password."
+msgstr ""
+
+#: wc-multimail/includes/registry.php:340
+msgid "[{site_name}] Password changed"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:341
+msgid "The password for {user_login} was changed."
+msgstr ""
+
+#: wc-multimail/includes/registry.php:345
+msgid "Comment author name"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:346
+msgid "Comment author email"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:347
+msgid "Comment text"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:348
+msgid "Comment address"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:349
+msgid "Title of the commented page or product"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:350
+msgid "Address of the commented page or product"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:351
+msgid "Comment moderation screen address"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:356
+msgid "Great product, fits perfectly."
+msgstr ""
+
+#: wc-multimail/includes/registry.php:365
+msgid "New comment or review notice"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:366
+msgid "Sent to the author of a page or product when a comment or review is published."
+msgstr ""
+
+#: wc-multimail/includes/registry.php:370
+msgid "[{site_name}] New comment on \"{post_title}\""
+msgstr ""
+
+#: wc-multimail/includes/registry.php:371
+msgid "{comment_author} commented on \"{post_title}\":"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:371
+msgid "View the comment"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:376
+msgid "Comment or review waiting for approval"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:377
+msgid "Sent to the administrator when a comment or review needs moderation."
+msgstr ""
+
+#: wc-multimail/includes/registry.php:381
+msgid "[{site_name}] Please moderate: \"{post_title}\""
+msgstr ""
+
+#: wc-multimail/includes/registry.php:382
+msgid "{comment_author} left a comment on \"{post_title}\" that waits for approval:"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:382
+msgid "Moderate comments"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:405
+msgid "Login confirmation code"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:406
+msgid "Code sent when a user signs in with the email provider of the Two Factor plugin."
+msgstr ""
+
+#: wc-multimail/includes/registry.php:410 wc-multimail/includes/registry.php:468
+msgid "Verification code"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:411 wc-multimail/includes/registry.php:469
+msgid "Minutes until the code expires"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:412
+msgid "IP address of the sign in"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:419
+msgid "[{site_name}] Login confirmation code"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:420
+msgid "Enter this code to finish signing in:"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:422 wc-multimail/includes/registry.php:502
+msgid "This code expires in {ttl_minutes} minutes."
+msgstr ""
+
+#: wc-multimail/includes/registry.php:423
+msgid "Sign in from IP {ip_address}. If this was not you, change your password."
+msgstr ""
+
+#: wc-multimail/includes/registry.php:428
+msgid "Compromised password notice to user"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:429
+msgid "Sent to a user whose password was reset after repeated failed second factor attempts."
+msgstr ""
+
+#: wc-multimail/includes/registry.php:433
+msgid "Password reset page address"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:436
+msgid "Your password was compromised and has been reset"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:437
+msgid "Hi {display_name}, we detected many failed sign in attempts on your account."
+msgstr ""
+
+#: wc-multimail/includes/registry.php:438
+msgid "Your password was reset to protect the account."
+msgstr ""
+
+#: wc-multimail/includes/registry.php:444
+msgid "Compromised password notice to administrator"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:445
+msgid "Sent to the site administrator when a user password is reset for being compromised."
+msgstr ""
+
+#: wc-multimail/includes/registry.php:449
+msgid "Compromised password for {user_login} has been reset"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:450
+msgid "Many failed second factor attempts were detected for {user_login}. The password was reset."
+msgstr ""
+
+#: wc-multimail/includes/registry.php:466
+msgid "Email address receiving the code"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:467
+msgid "Username (empty before the account exists)"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:470
+msgid "Hours a checkout confirmation stays valid"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:483
+msgid "Registration verification code"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:483
+msgid "Code sent to confirm an email address when someone creates an account."
+msgstr ""
+
+#: wc-multimail/includes/registry.php:484
+msgid "Checkout verification code"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:484
+msgid "Code sent to confirm an email address before a checkout is placed."
+msgstr ""
+
+#: wc-multimail/includes/registry.php:499
+msgid "[{site_name}] Your verification code"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:500
+msgid "Your verification code is:"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:503
+msgid "Sent to {email}"
+msgstr ""
+
