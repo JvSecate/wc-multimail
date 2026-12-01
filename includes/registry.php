@@ -21,22 +21,54 @@ function wc_multimail_get_groups() {
 
 function wc_multimail_common_placeholders() {
 	return array(
-		'site_name' => __( 'Site name', 'wc-multimail' ),
-		'site_url'  => __( 'Site address', 'wc-multimail' ),
+		'site_name'     => __( 'Site name', 'wc-multimail' ),
+		'site_url'      => __( 'Site address', 'wc-multimail' ),
+		'store_address' => __( 'Store address (from the WooCommerce settings)', 'wc-multimail' ),
 	);
+}
+
+/**
+ * Store address from the WooCommerce settings, on one line.
+ */
+function wc_multimail_store_address() {
+	$street = array_filter(
+		array(
+			trim( (string) get_option( 'woocommerce_store_address', '' ) ),
+			trim( (string) get_option( 'woocommerce_store_address_2', '' ) ),
+		)
+	);
+
+	$country = (string) get_option( 'woocommerce_default_country', '' );
+	$state   = false !== strpos( $country, ':' ) ? substr( $country, strpos( $country, ':' ) + 1 ) : '';
+	$city    = trim( (string) get_option( 'woocommerce_store_city', '' ) );
+	$place   = '' !== $city && '' !== $state ? $city . '/' . $state : $city . $state;
+
+	$parts = array_filter(
+		array(
+			implode( ', ', $street ),
+			$place,
+			trim( (string) get_option( 'woocommerce_store_postcode', '' ) ),
+		)
+	);
+
+	return implode( ' - ', $parts );
 }
 
 function wc_multimail_common_vars() {
 	return array(
-		'site_name' => wp_specialchars_decode( get_option( 'blogname' ), ENT_QUOTES ),
-		'site_url'  => home_url( '/' ),
+		'site_name'     => wp_specialchars_decode( get_option( 'blogname' ), ENT_QUOTES ),
+		'site_url'      => home_url( '/' ),
+		'store_address' => wc_multimail_store_address(),
 	);
 }
 
 function wc_multimail_common_sample() {
+	$address = wc_multimail_store_address();
+
 	return array(
-		'site_name' => wp_specialchars_decode( get_option( 'blogname' ), ENT_QUOTES ),
-		'site_url'  => home_url( '/' ),
+		'site_name'     => wp_specialchars_decode( get_option( 'blogname' ), ENT_QUOTES ),
+		'site_url'      => home_url( '/' ),
+		'store_address' => '' !== $address ? $address : 'Rua Exemplo, 100 - São Paulo/SP - 01000-000',
 	);
 }
 

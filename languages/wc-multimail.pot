@@ -377,487 +377,491 @@ msgstr ""
 msgid "Site address"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:45 wc-multimail/includes/registry.php:450
+#: wc-multimail/includes/registry.php:26
+msgid "Store address (from the WooCommerce settings)"
+msgstr ""
+
+#: wc-multimail/includes/registry.php:482 wc-multimail/includes/registry.php:77
 msgid "Username"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:46
+#: wc-multimail/includes/registry.php:78
 msgid "User email"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:47
+#: wc-multimail/includes/registry.php:79
 msgid "User display name"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:102
+#: wc-multimail/includes/registry.php:134
 msgid "Product"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:102
+#: wc-multimail/includes/registry.php:134
 msgid "Quantity"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:102
+#: wc-multimail/includes/registry.php:134
 msgid "Price"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:103 wc-multimail/includes/registry.php:360
+#: wc-multimail/includes/registry.php:135 wc-multimail/includes/registry.php:392
 msgid "Sample product"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:109
+#: wc-multimail/includes/registry.php:141
 msgid "Order number"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:110
+#: wc-multimail/includes/registry.php:142
 msgid "Order date"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:111
+#: wc-multimail/includes/registry.php:143
 msgid "Order total"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:112
+#: wc-multimail/includes/registry.php:144
 msgid "Order status"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:113
+#: wc-multimail/includes/registry.php:145
 msgid "Order page address"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:114
+#: wc-multimail/includes/registry.php:146
 msgid "Payment method"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:115
+#: wc-multimail/includes/registry.php:147
 msgid "Shipping method"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:116
+#: wc-multimail/includes/registry.php:148
 msgid "Customer full name"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:117
+#: wc-multimail/includes/registry.php:149
 msgid "Billing first name"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:118
+#: wc-multimail/includes/registry.php:150
 msgid "Billing last name"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:119
+#: wc-multimail/includes/registry.php:151
 msgid "Billing email"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:120
+#: wc-multimail/includes/registry.php:152
 msgid "Billing phone"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:121
+#: wc-multimail/includes/registry.php:153
 msgid "Note left by the customer"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:122
+#: wc-multimail/includes/registry.php:154
 msgid "Order table (includes payment instructions added by payment plugins)"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:123
+#: wc-multimail/includes/registry.php:155
 msgid "Extra order information added by plugins"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:124
+#: wc-multimail/includes/registry.php:156
 msgid "Customer and address block"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:125
+#: wc-multimail/includes/registry.php:157
 msgid "Additional content set in the WooCommerce email settings"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:134
+#: wc-multimail/includes/registry.php:166
 msgid "Processing"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:190 wc-multimail/includes/registry.php:280
+#: wc-multimail/includes/registry.php:222 wc-multimail/includes/registry.php:312
 msgid "Address to set the password"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:191
+#: wc-multimail/includes/registry.php:223
 msgid "Generated password (only when WooCommerce generates one)"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:192
+#: wc-multimail/includes/registry.php:224
 msgid "My account page address"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:199
+#: wc-multimail/includes/registry.php:231
 msgid "Your account on {site_name}"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:200 wc-multimail/includes/registry.php:212
+#: wc-multimail/includes/registry.php:232 wc-multimail/includes/registry.php:244
 msgid "Hi {user_login},"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:201
+#: wc-multimail/includes/registry.php:233
 msgid "Thanks for creating an account on {site_name}."
 msgstr ""
 
-#: wc-multimail/includes/registry.php:202
+#: wc-multimail/includes/registry.php:234
 msgid "Set your new password"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:203
+#: wc-multimail/includes/registry.php:235
 msgid "Go to my account"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:206 wc-multimail/includes/registry.php:260
+#: wc-multimail/includes/registry.php:238 wc-multimail/includes/registry.php:292
 msgid "Password reset address"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:211
+#: wc-multimail/includes/registry.php:243
 msgid "Password reset for {site_name}"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:213
+#: wc-multimail/includes/registry.php:245
 msgid "Someone asked to reset the password for your account. If this was not you, ignore this email."
 msgstr ""
 
-#: wc-multimail/includes/registry.php:214 wc-multimail/includes/registry.php:270 wc-multimail/includes/registry.php:442
+#: wc-multimail/includes/registry.php:246 wc-multimail/includes/registry.php:302 wc-multimail/includes/registry.php:474
 msgid "Choose a new password"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:221
+#: wc-multimail/includes/registry.php:253
 msgid "Note added to the order"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:222
+#: wc-multimail/includes/registry.php:254
 msgid "Your order left our warehouse."
 msgstr ""
 
-#: wc-multimail/includes/registry.php:226
+#: wc-multimail/includes/registry.php:258
 msgid "Update on your order #{order_number}"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:227
+#: wc-multimail/includes/registry.php:259
 msgid "Hi {billing_first_name},"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:228
+#: wc-multimail/includes/registry.php:260
 msgid "Here are the details of your order #{order_number}."
 msgstr ""
 
-#: wc-multimail/includes/registry.php:231
+#: wc-multimail/includes/registry.php:263
 msgid "[{site_name}] Order #{order_number}"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:232
+#: wc-multimail/includes/registry.php:264
 msgid "Order #{order_number} from {customer_name}."
 msgstr ""
 
-#: wc-multimail/includes/registry.php:255
+#: wc-multimail/includes/registry.php:287
 msgid "Password reset (WordPress login screen)"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:256
+#: wc-multimail/includes/registry.php:288
 msgid "Sent when someone asks for a password reset on the WordPress login screen."
 msgstr ""
 
-#: wc-multimail/includes/registry.php:261
+#: wc-multimail/includes/registry.php:293
 msgid "IP address that asked for the reset"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:267
+#: wc-multimail/includes/registry.php:299
 msgid "[{site_name}] Password reset"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:268 wc-multimail/includes/registry.php:313 wc-multimail/includes/registry.php:331
+#: wc-multimail/includes/registry.php:300 wc-multimail/includes/registry.php:345 wc-multimail/includes/registry.php:363
 msgid "Hi {display_name},"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:269
+#: wc-multimail/includes/registry.php:301
 msgid "Someone asked to reset the password for {user_login}. If this was not you, ignore this email."
 msgstr ""
 
-#: wc-multimail/includes/registry.php:275
+#: wc-multimail/includes/registry.php:307
 msgid "New user welcome"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:276
+#: wc-multimail/includes/registry.php:308
 msgid "Sent to a user created from the dashboard or by a plugin that uses the WordPress notification."
 msgstr ""
 
-#: wc-multimail/includes/registry.php:281
+#: wc-multimail/includes/registry.php:313
 msgid "Login address"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:287
+#: wc-multimail/includes/registry.php:319
 msgid "[{site_name}] Your account"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:288
+#: wc-multimail/includes/registry.php:320
 msgid "Welcome to {site_name}, {user_login}."
 msgstr ""
 
-#: wc-multimail/includes/registry.php:289
+#: wc-multimail/includes/registry.php:321
 msgid "Set your password"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:294
+#: wc-multimail/includes/registry.php:326
 msgid "New user notice to administrator"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:295
+#: wc-multimail/includes/registry.php:327
 msgid "Sent to the site administrator when a new user registers."
 msgstr ""
 
-#: wc-multimail/includes/registry.php:299
+#: wc-multimail/includes/registry.php:331
 msgid "[{site_name}] New user registration"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:300
+#: wc-multimail/includes/registry.php:332
 msgid "New user on {site_name}: {user_login} ({user_email})."
 msgstr ""
 
-#: wc-multimail/includes/registry.php:305
+#: wc-multimail/includes/registry.php:337
 msgid "Password changed notice"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:306
+#: wc-multimail/includes/registry.php:338
 msgid "Sent to a user after their password changes."
 msgstr ""
 
-#: wc-multimail/includes/registry.php:309 wc-multimail/includes/registry.php:324
+#: wc-multimail/includes/registry.php:341 wc-multimail/includes/registry.php:356
 msgid "Site administrator email"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:312
+#: wc-multimail/includes/registry.php:344
 msgid "[{site_name}] Your password was changed"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:314
+#: wc-multimail/includes/registry.php:346
 msgid "The password for {user_login} was changed. If you did not do this, contact {admin_email}."
 msgstr ""
 
-#: wc-multimail/includes/registry.php:319
+#: wc-multimail/includes/registry.php:351
 msgid "Email address changed notice"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:320
+#: wc-multimail/includes/registry.php:352
 msgid "Sent to a user after their email address changes."
 msgstr ""
 
-#: wc-multimail/includes/registry.php:323
+#: wc-multimail/includes/registry.php:355
 msgid "New email address"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:330
+#: wc-multimail/includes/registry.php:362
 msgid "[{site_name}] Your email address was changed"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:332
+#: wc-multimail/includes/registry.php:364
 msgid "The email address for your account is now {new_email}. If you did not do this, contact {admin_email}."
 msgstr ""
 
-#: wc-multimail/includes/registry.php:337
+#: wc-multimail/includes/registry.php:369
 msgid "Password changed notice to administrator"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:338
+#: wc-multimail/includes/registry.php:370
 msgid "Sent to the site administrator when a user resets their password."
 msgstr ""
 
-#: wc-multimail/includes/registry.php:342
+#: wc-multimail/includes/registry.php:374
 msgid "[{site_name}] Password changed"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:343
+#: wc-multimail/includes/registry.php:375
 msgid "The password for {user_login} was changed."
 msgstr ""
 
-#: wc-multimail/includes/registry.php:347
+#: wc-multimail/includes/registry.php:379
 msgid "Comment author name"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:348
+#: wc-multimail/includes/registry.php:380
 msgid "Comment author email"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:349
+#: wc-multimail/includes/registry.php:381
 msgid "Comment text"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:350
+#: wc-multimail/includes/registry.php:382
 msgid "Comment address"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:351
+#: wc-multimail/includes/registry.php:383
 msgid "Title of the commented page or product"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:352
+#: wc-multimail/includes/registry.php:384
 msgid "Address of the commented page or product"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:353
+#: wc-multimail/includes/registry.php:385
 msgid "Comment moderation screen address"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:358
+#: wc-multimail/includes/registry.php:390
 msgid "Great product, fits perfectly."
 msgstr ""
 
-#: wc-multimail/includes/registry.php:367
+#: wc-multimail/includes/registry.php:399
 msgid "New comment or review notice"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:368
+#: wc-multimail/includes/registry.php:400
 msgid "Sent to the author of a page or product when a comment or review is published."
 msgstr ""
 
-#: wc-multimail/includes/registry.php:372
+#: wc-multimail/includes/registry.php:404
 msgid "[{site_name}] New comment on \"{post_title}\""
 msgstr ""
 
-#: wc-multimail/includes/registry.php:373
+#: wc-multimail/includes/registry.php:405
 msgid "{comment_author} commented on \"{post_title}\":"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:373
+#: wc-multimail/includes/registry.php:405
 msgid "View the comment"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:378
+#: wc-multimail/includes/registry.php:410
 msgid "Comment or review waiting for approval"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:379
+#: wc-multimail/includes/registry.php:411
 msgid "Sent to the administrator when a comment or review needs moderation."
 msgstr ""
 
-#: wc-multimail/includes/registry.php:383
+#: wc-multimail/includes/registry.php:415
 msgid "[{site_name}] Please moderate: \"{post_title}\""
 msgstr ""
 
-#: wc-multimail/includes/registry.php:384
+#: wc-multimail/includes/registry.php:416
 msgid "{comment_author} left a comment on \"{post_title}\" that waits for approval:"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:384
+#: wc-multimail/includes/registry.php:416
 msgid "Moderate comments"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:408
+#: wc-multimail/includes/registry.php:440
 msgid "Login confirmation code"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:409
+#: wc-multimail/includes/registry.php:441
 msgid "Code sent when a user signs in with the email provider of the Two Factor plugin."
 msgstr ""
 
-#: wc-multimail/includes/registry.php:413 wc-multimail/includes/registry.php:471
+#: wc-multimail/includes/registry.php:445 wc-multimail/includes/registry.php:503
 msgid "Verification code"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:414 wc-multimail/includes/registry.php:472
+#: wc-multimail/includes/registry.php:446 wc-multimail/includes/registry.php:504
 msgid "Minutes until the code expires"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:415
+#: wc-multimail/includes/registry.php:447
 msgid "IP address of the sign in"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:422
+#: wc-multimail/includes/registry.php:454
 msgid "[{site_name}] Login confirmation code"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:423
+#: wc-multimail/includes/registry.php:455
 msgid "Enter this code to finish signing in:"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:425 wc-multimail/includes/registry.php:506
+#: wc-multimail/includes/registry.php:457 wc-multimail/includes/registry.php:538
 msgid "This code expires in {ttl_minutes} minutes."
 msgstr ""
 
-#: wc-multimail/includes/registry.php:426
+#: wc-multimail/includes/registry.php:458
 msgid "Sign in from IP {ip_address}. If this was not you, change your password."
 msgstr ""
 
-#: wc-multimail/includes/registry.php:431
+#: wc-multimail/includes/registry.php:463
 msgid "Compromised password notice to user"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:432
+#: wc-multimail/includes/registry.php:464
 msgid "Sent to a user whose password was reset after repeated failed second factor attempts."
 msgstr ""
 
-#: wc-multimail/includes/registry.php:436
+#: wc-multimail/includes/registry.php:468
 msgid "Password reset page address"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:439
+#: wc-multimail/includes/registry.php:471
 msgid "Your password was compromised and has been reset"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:440
+#: wc-multimail/includes/registry.php:472
 msgid "Hi {display_name}, we detected many failed sign in attempts on your account."
 msgstr ""
 
-#: wc-multimail/includes/registry.php:441
+#: wc-multimail/includes/registry.php:473
 msgid "Your password was reset to protect the account."
 msgstr ""
 
-#: wc-multimail/includes/registry.php:447
+#: wc-multimail/includes/registry.php:479
 msgid "Compromised password notice to administrator"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:448
+#: wc-multimail/includes/registry.php:480
 msgid "Sent to the site administrator when a user password is reset for being compromised."
 msgstr ""
 
-#: wc-multimail/includes/registry.php:452
+#: wc-multimail/includes/registry.php:484
 msgid "Compromised password for {user_login} has been reset"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:453
+#: wc-multimail/includes/registry.php:485
 msgid "Many failed second factor attempts were detected for {user_login}. The password was reset."
 msgstr ""
 
-#: wc-multimail/includes/registry.php:469
+#: wc-multimail/includes/registry.php:501
 msgid "Email address receiving the code"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:470
+#: wc-multimail/includes/registry.php:502
 msgid "Username (empty before the account exists)"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:473
+#: wc-multimail/includes/registry.php:505
 msgid "Hours a checkout confirmation stays valid"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:486
+#: wc-multimail/includes/registry.php:518
 msgid "Registration verification code"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:486
+#: wc-multimail/includes/registry.php:518
 msgid "Code sent to confirm an email address when someone creates an account."
 msgstr ""
 
-#: wc-multimail/includes/registry.php:487
+#: wc-multimail/includes/registry.php:519
 msgid "Checkout verification code"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:487
+#: wc-multimail/includes/registry.php:519
 msgid "Code sent to confirm an email address before a checkout is placed."
 msgstr ""
 
-#: wc-multimail/includes/registry.php:503
+#: wc-multimail/includes/registry.php:535
 msgid "[{site_name}] Your verification code"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:504
+#: wc-multimail/includes/registry.php:536
 msgid "Your verification code is:"
 msgstr ""
 
-#: wc-multimail/includes/registry.php:507
+#: wc-multimail/includes/registry.php:539
 msgid "Sent to {email}"
 msgstr ""
 
