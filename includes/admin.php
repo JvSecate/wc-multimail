@@ -39,9 +39,10 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
 	}
 
 	$editing = isset( $_GET['email'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$tab     = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'emails'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
-	if ( $editing ) {
-		$editor = wp_enqueue_code_editor( array( 'type' => 'text/html' ) );
+	if ( $editing || 'emails' === $tab ) {
+		$editor = $editing ? wp_enqueue_code_editor( array( 'type' => 'text/html' ) ) : false;
 		wp_enqueue_script( 'wc-multimail-admin', WCMULTIMAIL_URL . 'assets/multimail-admin.js', array( 'jquery' ), WCMULTIMAIL_VERSION, true );
 		wp_localize_script(
 			'wc-multimail-admin',
@@ -52,6 +53,7 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
 				'editorSettings' => $editor ? $editor : false,
 				'i18n'          => array(
 					'working'     => __( 'Working…', 'wc-multimail' ),
+					'sendTest'    => __( 'Send test', 'wc-multimail' ),
 					'error'       => __( 'Request failed. Try again.', 'wc-multimail' ),
 					'confirmReset' => __( 'Remove the custom subject, body and sender for this email and go back to the original?', 'wc-multimail' ),
 					'confirmStarter' => __( 'Replace the current subject and body with the starter template?', 'wc-multimail' ),
@@ -253,7 +255,11 @@ function wc_multimail_render_list_tab() {
 							}
 							?>
 						</td>
-						<td><a class="button button-small" href="<?php echo esc_url( $edit_url ); ?>"><?php esc_html_e( 'Edit', 'wc-multimail' ); ?></a></td>
+						<td>
+							<a class="button button-small" href="<?php echo esc_url( $edit_url ); ?>"><?php esc_html_e( 'Edit', 'wc-multimail' ); ?></a>
+							<button type="button" class="button button-small wc-multimail-row-test" data-email="<?php echo esc_attr( $definition['id'] ); ?>"><?php esc_html_e( 'Send test', 'wc-multimail' ); ?></button>
+							<span class="wc-multimail-row-feedback description" role="status"></span>
+						</td>
 					</tr>
 				<?php endforeach; ?>
 			</tbody>
@@ -529,11 +535,14 @@ function wc_multimail_ajax_render() {
 		wp_send_json_error( array( 'message' => __( 'Unknown email.', 'wc-multimail' ) ), 404 );
 	}
 
-	$override            = wc_multimail_get_override( $email_id );
-	$override['subject'] = isset( $_POST['subject'] ) ? sanitize_text_field( wp_unslash( $_POST['subject'] ) ) : '';
-	$override['heading'] = isset( $_POST['heading'] ) ? sanitize_text_field( wp_unslash( $_POST['heading'] ) ) : '';
-	$override['body']    = isset( $_POST['body'] ) ? wc_multimail_sanitize_body( wp_unslash( $_POST['body'] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedInputSanitizedInput.InputNotSanitized -- Sanitized by wc_multimail_sanitize_body().
-	$override['layout']  = isset( $_POST['layout'] ) && 'plain' === $_POST['layout'] ? 'plain' : 'woo';
+	$override = wc_multimail_get_override( $email_id );
+
+	if ( empty( $_POST['saved'] ) ) {
+		$override['subject'] = isset( $_POST['subject'] ) ? sanitize_text_field( wp_unslash( $_POST['subject'] ) ) : '';
+		$override['heading'] = isset( $_POST['heading'] ) ? sanitize_text_field( wp_unslash( $_POST['heading'] ) ) : '';
+		$override['body']    = isset( $_POST['body'] ) ? wc_multimail_sanitize_body( wp_unslash( $_POST['body'] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedInputSanitizedInput.InputNotSanitized -- Sanitized by wc_multimail_sanitize_body().
+		$override['layout']  = isset( $_POST['layout'] ) && 'plain' === $_POST['layout'] ? 'plain' : 'woo';
+	}
 
 	$result = wc_multimail_render( $email_id, '', '', $definition['sample'], $definition['raw'], null, $override );
 
@@ -558,8 +567,16 @@ add_action( 'wp_ajax_wc_multimail_preview', function () {
 add_action( 'wp_ajax_wc_multimail_test', function () {
 	list( $definition, $override, $result ) = wc_multimail_ajax_render();
 
+	$sample_of_original = false;
+
 	if ( ! $result['html'] ) {
-		wp_send_json_error( array( 'message' => __( 'Write a body first. Original emails cannot be sent as a test.', 'wc-multimail' ) ) );
+		// The original is built by its own plugin from real data, so send the starter template with sample data instead.
+		$sample_of_original = true;
+		$override['body']   = $definition['starter_body'];
+		if ( '' === trim( (string) $override['subject'] ) ) {
+			$override['subject'] = $definition['starter_subject'];
+		}
+		$result = wc_multimail_render( $definition['id'], '', '', $definition['sample'], $definition['raw'], null, $override );
 	}
 
 	$user = wp_get_current_user();
@@ -587,6 +604,11 @@ add_action( 'wp_ajax_wc_multimail_test', function () {
 
 	if ( ! $sent ) {
 		wp_send_json_error( array( 'message' => __( 'The test email could not be sent.', 'wc-multimail' ) ) );
+	}
+
+	if ( $sample_of_original ) {
+		/* translators: %s: email address */
+		wp_send_json_success( array( 'message' => sprintf( __( 'Test sent to %s using the starter template, because no custom body is saved.', 'wc-multimail' ), $to ) ) );
 	}
 
 	/* translators: %s: email address */

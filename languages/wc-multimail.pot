@@ -14,7 +14,7 @@ msgstr ""
 msgid "\"%1$s\" is not a valid email address for %2$s. The previous value was kept."
 msgstr ""
 
-#: wc-multimail/includes/admin.php:273 wc-multimail/wc-multimail.php:97
+#: wc-multimail/includes/admin.php:279 wc-multimail/wc-multimail.php:97
 msgid "Global sender defaults"
 msgstr ""
 
@@ -22,275 +22,280 @@ msgstr ""
 msgid "MultiMail"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:54
+#: wc-multimail/includes/admin.php:55
 msgid "Working…"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:55
-msgid "Request failed. Try again."
-msgstr ""
-
-#: wc-multimail/includes/admin.php:56
-msgid "Remove the custom subject, body and sender for this email and go back to the original?"
+#: wc-multimail/includes/admin.php:260 wc-multimail/includes/admin.php:56
+msgid "Send test"
 msgstr ""
 
 #: wc-multimail/includes/admin.php:57
+msgid "Request failed. Try again."
+msgstr ""
+
+#: wc-multimail/includes/admin.php:58
+msgid "Remove the custom subject, body and sender for this email and go back to the original?"
+msgstr ""
+
+#: wc-multimail/includes/admin.php:59
 msgid "Replace the current subject and body with the starter template?"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:110
+#: wc-multimail/includes/admin.php:112
 msgid "Plugin not active"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:114
+#: wc-multimail/includes/admin.php:116
 msgid "Not sent"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:118
+#: wc-multimail/includes/admin.php:120
 msgid "Turned off in WooCommerce"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:122
+#: wc-multimail/includes/admin.php:124
 msgid "Custom HTML"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:125
+#: wc-multimail/includes/admin.php:127
 msgid "Original"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:130
+#: wc-multimail/includes/admin.php:132
 msgid "Customer"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:134
+#: wc-multimail/includes/admin.php:136
 msgid "Admin"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:137
+#: wc-multimail/includes/admin.php:139
 msgid "Other"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:157
+#: wc-multimail/includes/admin.php:159
 msgid "Emails"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:158 wc-multimail/includes/admin.php:226
+#: wc-multimail/includes/admin.php:160 wc-multimail/includes/admin.php:228
 msgid "Sender"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:159
+#: wc-multimail/includes/admin.php:161
 msgid "Other emails detected"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:184
+#: wc-multimail/includes/admin.php:186
 msgid "Email saved."
 msgstr ""
 
-#: wc-multimail/includes/admin.php:185
+#: wc-multimail/includes/admin.php:187
 msgid "The original email will be used again."
 msgstr ""
 
-#: wc-multimail/includes/admin.php:186
+#: wc-multimail/includes/admin.php:188
 msgid "The sender address was not valid and was not changed. The rest was saved."
 msgstr ""
 
-#: wc-multimail/includes/admin.php:200
+#: wc-multimail/includes/admin.php:202
 msgid "Every email the site can send. Emails marked Original are sent exactly as the plugin that owns them builds them. Open one to write your own HTML, change its subject or sender, or stop sending it."
 msgstr ""
 
-#: wc-multimail/includes/admin.php:201
+#: wc-multimail/includes/admin.php:203
 msgid "Payment plugins that add instructions to WooCommerce emails (PIX, boleto and similar) keep working: put the {order_details} placeholder in your HTML where the order table should appear."
 msgstr ""
 
-#: wc-multimail/includes/admin.php:214
+#: wc-multimail/includes/admin.php:216
 msgid "WooCommerce is not available, so its emails cannot be listed."
 msgstr ""
 
-#: wc-multimail/includes/admin.php:223
+#: wc-multimail/includes/admin.php:225
 msgid "Email"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:224
+#: wc-multimail/includes/admin.php:226
 msgid "Sent to"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:225
+#: wc-multimail/includes/admin.php:227
 msgid "Status"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:252
+#: wc-multimail/includes/admin.php:254
 msgid "Default"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:256
+#: wc-multimail/includes/admin.php:259
 msgid "Edit"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:270
+#: wc-multimail/includes/admin.php:276
 msgid "Sender used by every email. Each email can override it on its own screen."
 msgstr ""
 
-#: wc-multimail/includes/admin.php:276 wc-multimail/includes/admin.php:372
+#: wc-multimail/includes/admin.php:282 wc-multimail/includes/admin.php:378
 msgid "From name"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:280 wc-multimail/includes/admin.php:376
+#: wc-multimail/includes/admin.php:286 wc-multimail/includes/admin.php:382
 msgid "From email"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:284
+#: wc-multimail/includes/admin.php:290
 msgid "Save settings"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:293
+#: wc-multimail/includes/admin.php:299
 msgid "Emails sent by the site that MultiMail does not manage yet, recorded by subject only. Use this list to find what else the site sends."
 msgstr ""
 
-#: wc-multimail/includes/admin.php:295
+#: wc-multimail/includes/admin.php:301
 msgid "Nothing detected yet."
 msgstr ""
 
-#: wc-multimail/includes/admin.php:298 wc-multimail/includes/admin.php:380
+#: wc-multimail/includes/admin.php:304 wc-multimail/includes/admin.php:386
 msgid "Subject"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:298
+#: wc-multimail/includes/admin.php:304
 msgid "First seen"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:311
+#: wc-multimail/includes/admin.php:317
 msgid "Clear list"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:319 wc-multimail/includes/admin.php:450 wc-multimail/includes/admin.php:520
+#: wc-multimail/includes/admin.php:325 wc-multimail/includes/admin.php:456 wc-multimail/includes/admin.php:526
 msgid "You are not allowed to do this."
 msgstr ""
 
-#: wc-multimail/includes/admin.php:333 wc-multimail/includes/admin.php:529
+#: wc-multimail/includes/admin.php:339 wc-multimail/includes/admin.php:535
 msgid "Unknown email."
 msgstr ""
 
-#: wc-multimail/includes/admin.php:334 wc-multimail/includes/admin.php:344
+#: wc-multimail/includes/admin.php:340 wc-multimail/includes/admin.php:350
 msgid "Back to the list"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:350
+#: wc-multimail/includes/admin.php:356
 msgid "Status:"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:351
+#: wc-multimail/includes/admin.php:357
 msgid "Sent to:"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:353
+#: wc-multimail/includes/admin.php:359
 msgid "Leave subject and body empty to send the original email."
 msgstr ""
 
-#: wc-multimail/includes/admin.php:362
+#: wc-multimail/includes/admin.php:368
 msgid "Sending"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:365
+#: wc-multimail/includes/admin.php:371
 msgid "This email cannot be turned off because users need it to sign in or recover access."
 msgstr ""
 
-#: wc-multimail/includes/admin.php:367
+#: wc-multimail/includes/admin.php:373
 msgid "Send this email"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:383
+#: wc-multimail/includes/admin.php:389
 msgid "Placeholders work here too. HTML is not used in subjects."
 msgstr ""
 
-#: wc-multimail/includes/admin.php:387
+#: wc-multimail/includes/admin.php:393
 msgid "Layout"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:390
+#: wc-multimail/includes/admin.php:396
 msgid "Inside the WooCommerce email header and footer"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:391
+#: wc-multimail/includes/admin.php:397
 msgid "My HTML only (full control)"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:396
+#: wc-multimail/includes/admin.php:402
 msgid "Heading"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:399
+#: wc-multimail/includes/admin.php:405
 msgid "Big title in the WooCommerce header. Only used with the WooCommerce layout."
 msgstr ""
 
-#: wc-multimail/includes/admin.php:403
+#: wc-multimail/includes/admin.php:409
 msgid "Body (HTML)"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:409
+#: wc-multimail/includes/admin.php:415
 msgid "Insert starter template"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:412
+#: wc-multimail/includes/admin.php:418
 msgid "Your account cannot save unfiltered HTML, so scripts and unsafe tags are removed when saving."
 msgstr ""
 
-#: wc-multimail/includes/admin.php:417
+#: wc-multimail/includes/admin.php:423
 msgid "Placeholders"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:419
+#: wc-multimail/includes/admin.php:425
 msgid "Click one to insert it at the cursor."
 msgstr ""
 
-#: wc-multimail/includes/admin.php:433
+#: wc-multimail/includes/admin.php:439
 msgid "Save email"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:434 wc-multimail/includes/admin.php:441
+#: wc-multimail/includes/admin.php:440 wc-multimail/includes/admin.php:447
 msgid "Preview"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:435
+#: wc-multimail/includes/admin.php:441
 msgid "Send test to me"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:436
+#: wc-multimail/includes/admin.php:442
 msgid "Restore original"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:442
+#: wc-multimail/includes/admin.php:448
 msgid "Subject:"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:443
+#: wc-multimail/includes/admin.php:449
 msgid "Uses sample data. The real email also carries real orders, links and codes."
 msgstr ""
 
-#: wc-multimail/includes/admin.php:444
+#: wc-multimail/includes/admin.php:450
 msgid "Email preview"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:547
+#: wc-multimail/includes/admin.php:556
 msgid "No custom body: the original email is sent unchanged."
 msgstr ""
 
-#: wc-multimail/includes/admin.php:562
-msgid "Write a body first. Original emails cannot be sent as a test."
-msgstr ""
-
-#: wc-multimail/includes/admin.php:569
+#: wc-multimail/includes/admin.php:586
 msgid "Your user has no valid email address."
 msgstr ""
 
-#: wc-multimail/includes/admin.php:572
+#: wc-multimail/includes/admin.php:589
 msgid "Test"
 msgstr ""
 
-#: wc-multimail/includes/admin.php:589
+#: wc-multimail/includes/admin.php:606
 msgid "The test email could not be sent."
 msgstr ""
 
-#: wc-multimail/includes/admin.php:593
+#: wc-multimail/includes/admin.php:611
+#, php-format
+msgid "Test sent to %s using the starter template, because no custom body is saved."
+msgstr ""
+
+#: wc-multimail/includes/admin.php:615
 #, php-format
 msgid "Test sent to %s."
 msgstr ""

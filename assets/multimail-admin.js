@@ -7,6 +7,27 @@
 	var $body = $( '#wc-multimail-body' );
 	var $form = $( '#wc-multimail-edit' );
 
+	// List screen: send a test of the saved email.
+	$( '.wc-multimail-row-test' ).on( 'click', function () {
+		var $btn = $( this );
+		var $note = $btn.siblings( '.wc-multimail-row-feedback' );
+
+		$btn.prop( 'disabled', true );
+		$note.css( 'color', '' ).text( i18n.working );
+
+		$.post( cfg.ajaxUrl, { action: 'wc_multimail_test', nonce: cfg.nonce, email_id: $btn.data( 'email' ), saved: 1 } )
+			.done( function ( response ) {
+				var ok = response && response.success;
+				$note.css( 'color', ok ? '' : '#b32d2e' ).text( ( response && response.data && response.data.message ) || i18n.error );
+			} )
+			.fail( function () {
+				$note.css( 'color', '#b32d2e' ).text( i18n.error );
+			} )
+			.always( function () {
+				$btn.prop( 'disabled', false );
+			} );
+	} );
+
 	if ( ! $form.length ) {
 		return;
 	}
