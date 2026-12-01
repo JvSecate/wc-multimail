@@ -17,6 +17,60 @@ function wc_multimail_capture_action( $hook, $args ) {
 	return ob_get_clean();
 }
 
+/**
+ * Image for one order line: the variation's own image first, then the
+ * attribute gallery of Advanced Variable Options when it is active, then
+ * whatever WooCommerce picked (the parent product image).
+ */
+function wc_multimail_order_item_image( $image, $item, $size ) {
+	if ( ! $item instanceof WC_Order_Item_Product ) {
+		return $image;
+	}
+
+	$product = $item->get_product();
+	if ( ! $product instanceof WC_Product ) {
+		return $image;
+	}
+
+	$image_id = 0;
+
+	if ( $product->is_type( 'variation' ) ) {
+		$image_id = (int) $product->get_image_id( 'edit' );
+
+		if ( ! $image_id && function_exists( 'avo_get_gallery_for_attribute_value' ) ) {
+			foreach ( $product->get_attributes() as $attribute => $value ) {
+				if ( '' === (string) $value ) {
+					continue;
+				}
+
+				$gallery = avo_get_gallery_for_attribute_value( $product->get_parent_id(), $attribute, $value );
+				if ( ! empty( $gallery[0] ) ) {
+					$image_id = (int) $gallery[0];
+					break;
+				}
+			}
+		}
+	}
+
+	/**
+	 * Filters the attachment used for an order line image.
+	 *
+	 * @param int                   $image_id Attachment id, or 0 to keep the WooCommerce image.
+	 * @param WC_Order_Item_Product $item     Order line.
+	 * @param WC_Product            $product  Product or variation of the line.
+	 */
+	$image_id = (int) apply_filters( 'wc_multimail_order_item_image_id', $image_id, $item, $product );
+
+	if ( $image_id ) {
+		$html = wp_get_attachment_image( $image_id, array( $size, $size ) );
+		if ( $html ) {
+			return $html;
+		}
+	}
+
+	return $image;
+}
+
 function wc_multimail_woo_runtime_vars( $email ) {
 	$vars   = wc_multimail_common_vars();
 	$raw    = array();
@@ -57,14 +111,20 @@ function wc_multimail_woo_runtime_vars( $email ) {
 			return $items_args;
 		};
 
+		$thumb = function ( $image, $item ) use ( $size ) {
+			return wc_multimail_order_item_image( $image, $item, $size );
+		};
+
 		if ( $images ) {
 			add_filter( 'woocommerce_email_order_items_args', $force );
+			add_filter( 'woocommerce_order_item_thumbnail', $thumb, 10, 2 );
 		}
 
 		$vars['order_details'] = wc_multimail_capture_action( 'woocommerce_email_order_details', $args );
 
 		if ( $images ) {
 			remove_filter( 'woocommerce_email_order_items_args', $force );
+			remove_filter( 'woocommerce_order_item_thumbnail', $thumb, 10 );
 		}
 
 		$vars['order_meta']       = wc_multimail_capture_action( 'woocommerce_email_order_meta', $args );
