@@ -132,7 +132,7 @@ function wc_multimail_define( $args ) {
 function wc_multimail_sample_order_details() {
 	return '<table cellspacing="0" cellpadding="6" style="width:100%;border:1px solid #e5e5e5;border-collapse:collapse;">'
 		. '<tr><th align="left" style="border:1px solid #e5e5e5;">' . esc_html__( 'Product', 'wc-multimail' ) . '</th><th align="left" style="border:1px solid #e5e5e5;">' . esc_html__( 'Quantity', 'wc-multimail' ) . '</th><th align="left" style="border:1px solid #e5e5e5;">' . esc_html__( 'Price', 'wc-multimail' ) . '</th></tr>'
-		. '<tr><td style="border:1px solid #e5e5e5;">' . esc_html__( 'Sample product', 'wc-multimail' ) . '</td><td style="border:1px solid #e5e5e5;">1</td><td style="border:1px solid #e5e5e5;">R$ 199,90</td></tr>'
+		. '<tr><td style="border:1px solid #e5e5e5;"><span style="display:inline-block;width:48px;height:48px;margin-right:10px;background:#eceae7;vertical-align:middle;"></span>' . esc_html__( 'Sample product', 'wc-multimail' ) . '</td><td style="border:1px solid #e5e5e5;">1</td><td style="border:1px solid #e5e5e5;">R$ 199,90</td></tr>'
 		. '</table>';
 }
 

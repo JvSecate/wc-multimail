@@ -48,7 +48,25 @@ function wc_multimail_woo_runtime_vars( $email ) {
 		// The same hooks the WooCommerce templates fire, so payment plugins
 		// (PIX, boleto instructions and similar) keep adding their blocks.
 		$args                = array( $order, $admin, false, $email );
-		$vars['order_details']    = wc_multimail_capture_action( 'woocommerce_email_order_details', $args );
+		// Product images in the order table. Return false from wc_multimail_order_images to hide them.
+		$images = apply_filters( 'wc_multimail_order_images', true );
+		$size   = (int) apply_filters( 'wc_multimail_order_image_size', 64 );
+		$force  = function ( $items_args ) use ( $size ) {
+			$items_args['show_image'] = true;
+			$items_args['image_size'] = array( $size, $size );
+			return $items_args;
+		};
+
+		if ( $images ) {
+			add_filter( 'woocommerce_email_order_items_args', $force );
+		}
+
+		$vars['order_details'] = wc_multimail_capture_action( 'woocommerce_email_order_details', $args );
+
+		if ( $images ) {
+			remove_filter( 'woocommerce_email_order_items_args', $force );
+		}
+
 		$vars['order_meta']       = wc_multimail_capture_action( 'woocommerce_email_order_meta', $args );
 		$vars['customer_details'] = wc_multimail_capture_action( 'woocommerce_email_customer_details', $args );
 
