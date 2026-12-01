@@ -56,6 +56,7 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
 					'sendTest'    => __( 'Send test', 'wc-multimail' ),
 					'error'       => __( 'Request failed. Try again.', 'wc-multimail' ),
 					'confirmReset' => __( 'Remove the custom subject, body and sender for this email and go back to the original?', 'wc-multimail' ),
+					'confirmLoad'    => __( 'Replace the current subject and body with the current email HTML?', 'wc-multimail' ),
 					'confirmStarter' => __( 'Replace the current subject and body with the starter template?', 'wc-multimail' ),
 				),
 			)
@@ -410,6 +411,9 @@ function wc_multimail_render_edit_page( $email_id ) {
 				<td>
 					<textarea id="wc-multimail-body" name="body" rows="18" class="large-text code"><?php echo esc_textarea( $override['body'] ); ?></textarea>
 					<p>
+						<?php if ( ! empty( $definition['can_load'] ) ) : ?>
+							<button type="button" class="button" id="wc-multimail-load-current"><?php esc_html_e( 'Load current HTML', 'wc-multimail' ); ?></button>
+						<?php endif; ?>
 						<button type="button" class="button" id="wc-multimail-starter"
 							data-subject="<?php echo esc_attr( $definition['starter_subject'] ); ?>"
 							data-body="<?php echo esc_attr( $definition['starter_body'] ); ?>"><?php esc_html_e( 'Insert starter template', 'wc-multimail' ); ?></button>

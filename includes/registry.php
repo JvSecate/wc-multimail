@@ -92,6 +92,7 @@ function wc_multimail_define( $args ) {
 			'starter_subject' => '',
 			'starter_body'    => '',
 			'heading'         => '',
+			'can_load'        => false,
 		)
 	);
 }
@@ -181,6 +182,7 @@ function wc_multimail_woo_definitions() {
 			'description' => wp_strip_all_tags( (string) $desc ),
 			'audience'    => $customer ? 'customer' : 'admin',
 			'heading'     => method_exists( $email, 'get_default_heading' ) ? (string) $email->get_default_heading() : '',
+			'can_load'    => true,
 		);
 
 		if ( 'customer_new_account' === $id ) {
@@ -402,6 +404,7 @@ function wc_multimail_two_factor_definitions() {
 
 	$defs[] = array(
 		'id'              => 'two_factor_token',
+		'can_load'        => true,
 		'label'           => __( 'Login confirmation code', 'wc-multimail' ),
 		'description'     => __( 'Code sent when a user signs in with the email provider of the Two Factor plugin.', 'wc-multimail' ),
 		'audience'        => 'customer',
@@ -494,6 +497,7 @@ function wc_multimail_neat_2fa_definitions() {
 				'audience'        => 'customer',
 				'critical'        => true,
 				'available'       => $active,
+				'can_load'        => true,
 				'placeholders'    => $ph,
 				'sample'          => $sample,
 				'starter_subject' => __( '[{site_name}] Your verification code', 'wc-multimail' ),

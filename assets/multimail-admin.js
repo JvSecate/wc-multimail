@@ -120,6 +120,32 @@
 		setBody( String( $( this ).data( 'body' ) ) );
 	} );
 
+	$( '#wc-multimail-load-current' ).on( 'click', function () {
+		var hasContent = $.trim( getBody() ) || $.trim( $( '#wc-multimail-subject' ).val() );
+
+		if ( hasContent && ! window.confirm( i18n.confirmLoad ) ) {
+			return;
+		}
+
+		feedback( i18n.working );
+
+		$.post( cfg.ajaxUrl, { action: 'wc_multimail_load_current', nonce: cfg.nonce, email_id: $form.data( 'email' ) } )
+			.done( function ( response ) {
+				if ( ! response || ! response.success ) {
+					feedback( ( response && response.data && response.data.message ) || i18n.error, true );
+					return;
+				}
+
+				$( '#wc-multimail-subject' ).val( response.data.subject );
+				setBody( response.data.body );
+				$( '#wc-multimail-layout' ).val( response.data.layout ).trigger( 'change' );
+				feedback( response.data.note || '' );
+			} )
+			.fail( function () {
+				feedback( i18n.error, true );
+			} );
+	} );
+
 	$( '#wc-multimail-reset' ).on( 'click', function ( event ) {
 		if ( ! window.confirm( i18n.confirmReset ) ) {
 			event.preventDefault();

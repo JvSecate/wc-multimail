@@ -218,4 +218,5 @@ require_once WCMULTIMAIL_DIR . 'includes/integrations.php';
 
 if ( is_admin() ) {
 	require_once WCMULTIMAIL_DIR . 'includes/admin.php';
+	require_once WCMULTIMAIL_DIR . 'includes/loader.php';
 }
