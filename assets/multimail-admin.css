@@ -43,3 +43,34 @@
 	height: auto;
 	min-height: 320px;
 }
+
+.wc-multimail .wc-multimail-log-filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 12px 0;
+}
+
+.wc-multimail .wc-multimail-log td {
+	vertical-align: top;
+	word-break: break-word;
+}
+
+.wc-multimail .wc-multimail-log-sent {
+	background: #dff0e0;
+	color: #1d5f27;
+}
+
+.wc-multimail .wc-multimail-log-failed {
+	background: #f6e5e5;
+	color: #8a2424;
+}
+
+.wc-multimail .wc-multimail-log-attempted {
+	background: #fcf0d4;
+	color: #6b4a00;
+}
+
+.wc-multimail .wc-multimail-log-pager {
+	margin-top: 12px;
+}

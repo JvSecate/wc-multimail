@@ -12,6 +12,7 @@ Lists every email the site can send and lets you rewrite each one as HTML. Also 
 - **Turn emails off**: stop sending an email. Emails users need to sign in or recover access cannot be turned off.
 - **Global and per-email sender**: one From name and address for everything, with per-email overrides.
 - **Other emails detected**: subjects of emails the plugin does not manage yet, so you can find what else the site sends.
+- **Send log**: every email the site asks WordPress to send, with time, recipient, subject, status (sent, failed, not sent, or attempted with no result), error and mail server reply. Filter by status or text, set how long to keep entries, clear it. Bodies are never stored and digit runs in subjects are masked. Use it to tell whether an email was never attempted or was attempted and lost on the way.
 - **SMTP transport**: send through any SMTP server (Resend by default) or a local mail catcher such as Mailpit. When no transport is configured the plugin leaves WordPress on its default mailer.
 - **Secrets support**: any setting can be read from `NAME_FILE` or `/run/secrets/name` instead of a plain environment variable.
 

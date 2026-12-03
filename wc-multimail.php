@@ -2,7 +2,7 @@
 /**
  * Plugin Name: MultiMail
  * Description: Lists every email the site can send (WooCommerce, WordPress, Two Factor and more) and lets you rewrite each one as HTML, with sender control and optional SMTP transport configured from the environment.
- * Version: 0.1.0b4
+ * Version: 0.2.0
  * Author: Jv Secate
  * Requires at least: 6.0
  * Requires PHP: 8.0
@@ -14,7 +14,7 @@
 defined( 'ABSPATH' ) || exit;
 
 define( 'WCMULTIMAIL_OPTION', 'wc_multimail_settings' );
-define( 'WCMULTIMAIL_VERSION', '0.1.0b4' );
+define( 'WCMULTIMAIL_VERSION', '0.2.0' );
 define( 'WCMULTIMAIL_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WCMULTIMAIL_URL', plugin_dir_url( __FILE__ ) );
 
@@ -215,8 +215,10 @@ require_once WCMULTIMAIL_DIR . 'includes/registry.php';
 require_once WCMULTIMAIL_DIR . 'includes/render.php';
 require_once WCMULTIMAIL_DIR . 'includes/mail.php';
 require_once WCMULTIMAIL_DIR . 'includes/integrations.php';
+require_once WCMULTIMAIL_DIR . 'includes/log.php';
 
 if ( is_admin() ) {
 	require_once WCMULTIMAIL_DIR . 'includes/admin.php';
+	require_once WCMULTIMAIL_DIR . 'includes/log-admin.php';
 	require_once WCMULTIMAIL_DIR . 'includes/loader.php';
 }

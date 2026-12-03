@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: MultiMail 0.1.0\n"
+"Project-Id-Version: MultiMail 0.2.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-01 00:00-0300\n"
 "PO-Revision-Date: 2026-12-01 00:00-0300\n"
@@ -13,8 +13,11 @@ msgstr ""
 
 #: wc-multimail/wc-multimail.php:74
 #, php-format
-msgid "\"%1$s\" is not a valid email address for %2$s. The previous value was kept."
-msgstr "\"%1$s\" não é um endereço de e-mail válido para %2$s. O valor anterior foi mantido."
+msgid ""
+"\"%1$s\" is not a valid email address for %2$s. The previous value was kept."
+msgstr ""
+"\"%1$s\" não é um endereço de e-mail válido para %2$s. O valor anterior foi "
+"mantido."
 
 #: wc-multimail/includes/admin.php:280 wc-multimail/wc-multimail.php:97
 msgid "Global sender defaults"
@@ -37,8 +40,12 @@ msgid "Request failed. Try again."
 msgstr "A requisição falhou. Tente de novo."
 
 #: wc-multimail/includes/admin.php:58
-msgid "Remove the custom subject, body and sender for this email and go back to the original?"
-msgstr "Remover o assunto, o corpo e o remetente personalizados deste e-mail e voltar ao original?"
+msgid ""
+"Remove the custom subject, body and sender for this email and go back to the"
+" original?"
+msgstr ""
+"Remover o assunto, o corpo e o remetente personalizados deste e-mail e "
+"voltar ao original?"
 
 #: wc-multimail/includes/admin.php:59
 msgid "Replace the current subject and body with the current email HTML?"
@@ -101,20 +108,38 @@ msgid "The original email will be used again."
 msgstr "O e-mail original voltará a ser usado."
 
 #: wc-multimail/includes/admin.php:189
-msgid "The sender address was not valid and was not changed. The rest was saved."
-msgstr "O endereço do remetente não era válido e não foi alterado. O restante foi salvo."
+msgid ""
+"The sender address was not valid and was not changed. The rest was saved."
+msgstr ""
+"O endereço do remetente não era válido e não foi alterado. O restante foi "
+"salvo."
 
 #: wc-multimail/includes/admin.php:203
-msgid "Every email the site can send. Emails marked Original are sent exactly as the plugin that owns them builds them. Open one to write your own HTML, change its subject or sender, or stop sending it."
-msgstr "Todos os e-mails que o site pode enviar. Os marcados como Original são enviados exatamente como o plugin responsável os monta. Abra um para escrever seu próprio HTML, mudar o assunto ou o remetente, ou parar de enviá-lo."
+msgid ""
+"Every email the site can send. Emails marked Original are sent exactly as "
+"the plugin that owns them builds them. Open one to write your own HTML, "
+"change its subject or sender, or stop sending it."
+msgstr ""
+"Todos os e-mails que o site pode enviar. Os marcados como Original são "
+"enviados exatamente como o plugin responsável os monta. Abra um para "
+"escrever seu próprio HTML, mudar o assunto ou o remetente, ou parar de "
+"enviá-lo."
 
 #: wc-multimail/includes/admin.php:204
-msgid "Payment plugins that add instructions to WooCommerce emails (PIX, boleto and similar) keep working: put the {order_details} placeholder in your HTML where the order table should appear."
-msgstr "Plugins de pagamento que adicionam instruções aos e-mails do WooCommerce (PIX, boleto e similares) continuam funcionando: coloque o marcador {order_details} no seu HTML onde a tabela do pedido deve aparecer."
+msgid ""
+"Payment plugins that add instructions to WooCommerce emails (PIX, boleto and"
+" similar) keep working: put the {order_details} placeholder in your HTML "
+"where the order table should appear."
+msgstr ""
+"Plugins de pagamento que adicionam instruções aos e-mails do WooCommerce "
+"(PIX, boleto e similares) continuam funcionando: coloque o marcador "
+"{order_details} no seu HTML onde a tabela do pedido deve aparecer."
 
 #: wc-multimail/includes/admin.php:217
 msgid "WooCommerce is not available, so its emails cannot be listed."
-msgstr "O WooCommerce não está disponível, então seus e-mails não podem ser listados."
+msgstr ""
+"O WooCommerce não está disponível, então seus e-mails não podem ser "
+"listados."
 
 #: wc-multimail/includes/admin.php:226
 msgid "Email"
@@ -137,8 +162,11 @@ msgid "Edit"
 msgstr "Editar"
 
 #: wc-multimail/includes/admin.php:277
-msgid "Sender used by every email. Each email can override it on its own screen."
-msgstr "Remetente usado por todos os e-mails. Cada e-mail pode substituí-lo na sua própria tela."
+msgid ""
+"Sender used by every email. Each email can override it on its own screen."
+msgstr ""
+"Remetente usado por todos os e-mails. Cada e-mail pode substituí-lo na sua "
+"própria tela."
 
 #: wc-multimail/includes/admin.php:283 wc-multimail/includes/admin.php:379
 msgid "From name"
@@ -153,8 +181,12 @@ msgid "Save settings"
 msgstr "Salvar configurações"
 
 #: wc-multimail/includes/admin.php:300
-msgid "Emails sent by the site that MultiMail does not manage yet, recorded by subject only. Use this list to find what else the site sends."
-msgstr "E-mails enviados pelo site que o MultiMail ainda não gerencia, registrados apenas pelo assunto. Use esta lista para descobrir o que mais o site envia."
+msgid ""
+"Emails sent by the site that MultiMail does not manage yet, recorded by "
+"subject only. Use this list to find what else the site sends."
+msgstr ""
+"E-mails enviados pelo site que o MultiMail ainda não gerencia, registrados "
+"apenas pelo assunto. Use esta lista para descobrir o que mais o site envia."
 
 #: wc-multimail/includes/admin.php:302
 msgid "Nothing detected yet."
@@ -172,11 +204,13 @@ msgstr "Visto pela primeira vez"
 msgid "Clear list"
 msgstr "Limpar lista"
 
-#: wc-multimail/includes/admin.php:326 wc-multimail/includes/admin.php:460 wc-multimail/includes/admin.php:530
+#: wc-multimail/includes/admin.php:326 wc-multimail/includes/admin.php:460
+#: wc-multimail/includes/admin.php:530
 msgid "You are not allowed to do this."
 msgstr "Você não tem permissão para fazer isso."
 
-#: wc-multimail/includes/admin.php:340 wc-multimail/includes/admin.php:539 wc-multimail/includes/loader.php:29
+#: wc-multimail/includes/admin.php:340 wc-multimail/includes/admin.php:539
+#: wc-multimail/includes/loader.php:29
 msgid "Unknown email."
 msgstr "E-mail desconhecido."
 
@@ -201,8 +235,12 @@ msgid "Sending"
 msgstr "Envio"
 
 #: wc-multimail/includes/admin.php:372
-msgid "This email cannot be turned off because users need it to sign in or recover access."
-msgstr "Este e-mail não pode ser desligado porque os usuários precisam dele para entrar ou recuperar o acesso."
+msgid ""
+"This email cannot be turned off because users need it to sign in or recover "
+"access."
+msgstr ""
+"Este e-mail não pode ser desligado porque os usuários precisam dele para "
+"entrar ou recuperar o acesso."
 
 #: wc-multimail/includes/admin.php:374
 msgid "Send this email"
@@ -229,8 +267,11 @@ msgid "Heading"
 msgstr "Título"
 
 #: wc-multimail/includes/admin.php:406
-msgid "Big title in the WooCommerce header. Only used with the WooCommerce layout."
-msgstr "Título grande no cabeçalho do WooCommerce. Usado apenas com o layout do WooCommerce."
+msgid ""
+"Big title in the WooCommerce header. Only used with the WooCommerce layout."
+msgstr ""
+"Título grande no cabeçalho do WooCommerce. Usado apenas com o layout do "
+"WooCommerce."
 
 #: wc-multimail/includes/admin.php:410
 msgid "Body (HTML)"
@@ -245,8 +286,12 @@ msgid "Insert starter template"
 msgstr "Inserir modelo inicial"
 
 #: wc-multimail/includes/admin.php:422
-msgid "Your account cannot save unfiltered HTML, so scripts and unsafe tags are removed when saving."
-msgstr "Sua conta não pode salvar HTML sem filtro, então scripts e tags inseguras são removidos ao salvar."
+msgid ""
+"Your account cannot save unfiltered HTML, so scripts and unsafe tags are "
+"removed when saving."
+msgstr ""
+"Sua conta não pode salvar HTML sem filtro, então scripts e tags inseguras "
+"são removidos ao salvar."
 
 #: wc-multimail/includes/admin.php:427
 msgid "Placeholders"
@@ -277,8 +322,10 @@ msgid "Subject:"
 msgstr "Assunto:"
 
 #: wc-multimail/includes/admin.php:453
-msgid "Uses sample data. The real email also carries real orders, links and codes."
-msgstr "Usa dados de exemplo. O e-mail real traz pedidos, links e códigos reais."
+msgid ""
+"Uses sample data. The real email also carries real orders, links and codes."
+msgstr ""
+"Usa dados de exemplo. O e-mail real traz pedidos, links e códigos reais."
 
 #: wc-multimail/includes/admin.php:454
 msgid "Email preview"
@@ -302,8 +349,11 @@ msgstr "Não foi possível enviar o e-mail de teste."
 
 #: wc-multimail/includes/admin.php:615
 #, php-format
-msgid "Test sent to %s using the starter template, because no custom body is saved."
-msgstr "Teste enviado para %s usando o modelo inicial, porque não há corpo personalizado salvo."
+msgid ""
+"Test sent to %s using the starter template, because no custom body is saved."
+msgstr ""
+"Teste enviado para %s usando o modelo inicial, porque não há corpo "
+"personalizado salvo."
 
 #: wc-multimail/includes/admin.php:619
 #, php-format
@@ -319,8 +369,12 @@ msgid "Loaded with your own user as the example."
 msgstr "Carregado usando o seu próprio usuário como exemplo."
 
 #: wc-multimail/includes/loader.php:62
-msgid "Create at least one order first: the email is rendered with the latest order."
-msgstr "Crie ao menos um pedido antes: o e-mail é renderizado com o pedido mais recente."
+msgid ""
+"Create at least one order first: the email is rendered with the latest "
+"order."
+msgstr ""
+"Crie ao menos um pedido antes: o e-mail é renderizado com o pedido mais "
+"recente."
 
 #: wc-multimail/includes/loader.php:68
 msgid "Sample note."
@@ -328,8 +382,12 @@ msgstr "Nota de exemplo."
 
 #: wc-multimail/includes/loader.php:81
 #, php-format
-msgid "Loaded with order #%s. Replace values that belong to this order with placeholders."
-msgstr "Carregado com o pedido #%s. Troque os valores que pertencem a este pedido por marcadores."
+msgid ""
+"Loaded with order #%s. Replace values that belong to this order with "
+"placeholders."
+msgstr ""
+"Carregado com o pedido #%s. Troque os valores que pertencem a este pedido "
+"por marcadores."
 
 #: wc-multimail/includes/loader.php:88
 msgid "This email could not be rendered here."
@@ -340,20 +398,31 @@ msgid "This email produced no HTML."
 msgstr "Este e-mail não gerou HTML."
 
 #: wc-multimail/includes/loader.php:107 wc-multimail/includes/loader.php:153
-msgid "The current HTML of this email cannot be loaded. Use the starter template."
-msgstr "O HTML atual deste e-mail não pode ser carregado. Use o modelo inicial."
+msgid ""
+"The current HTML of this email cannot be loaded. Use the starter template."
+msgstr ""
+"O HTML atual deste e-mail não pode ser carregado. Use o modelo inicial."
 
 #: wc-multimail/includes/loader.php:123
-msgid "Neat 2FA Handler has no saved template yet. Open its settings once, or use the starter template."
-msgstr "O Neat 2FA Handler ainda não tem modelo salvo. Abra as configurações dele uma vez, ou use o modelo inicial."
+msgid ""
+"Neat 2FA Handler has no saved template yet. Open its settings once, or use "
+"the starter template."
+msgstr ""
+"O Neat 2FA Handler ainda não tem modelo salvo. Abra as configurações dele "
+"uma vez, ou use o modelo inicial."
 
 #: wc-multimail/includes/loader.php:130
-msgid "Loaded from the Neat 2FA Handler settings. Its placeholders already match."
-msgstr "Carregado das configurações do Neat 2FA Handler. Os marcadores dele já são os mesmos."
+msgid ""
+"Loaded from the Neat 2FA Handler settings. Its placeholders already match."
+msgstr ""
+"Carregado das configurações do Neat 2FA Handler. Os marcadores dele já são "
+"os mesmos."
 
 #: wc-multimail/includes/loader.php:149
 msgid "Rebuilt from the Two Factor texts, which are plain text originally."
-msgstr "Reconstruído a partir dos textos do Two Factor, que originalmente são texto simples."
+msgstr ""
+"Reconstruído a partir dos textos do Two Factor, que originalmente são texto "
+"simples."
 
 #: wc-multimail/includes/registry.php:14
 msgid "WooCommerce"
@@ -383,7 +452,8 @@ msgstr "Endereço do site"
 msgid "Store address (from the WooCommerce settings)"
 msgstr "Endereço da loja (das configurações do WooCommerce)"
 
-#: wc-multimail/includes/registry.php:482 wc-multimail/includes/registry.php:77
+#: wc-multimail/includes/registry.php:482
+#: wc-multimail/includes/registry.php:77
 msgid "Username"
 msgstr "Nome de usuário"
 
@@ -407,7 +477,8 @@ msgstr "Quantidade"
 msgid "Price"
 msgstr "Preço"
 
-#: wc-multimail/includes/registry.php:135 wc-multimail/includes/registry.php:392
+#: wc-multimail/includes/registry.php:135
+#: wc-multimail/includes/registry.php:392
 msgid "Sample product"
 msgstr "Produto de exemplo"
 
@@ -465,7 +536,9 @@ msgstr "Observação deixada pelo cliente"
 
 #: wc-multimail/includes/registry.php:154
 msgid "Order table (includes payment instructions added by payment plugins)"
-msgstr "Tabela do pedido (inclui instruções de pagamento adicionadas por plugins de pagamento)"
+msgstr ""
+"Tabela do pedido (inclui instruções de pagamento adicionadas por plugins de "
+"pagamento)"
 
 #: wc-multimail/includes/registry.php:155
 msgid "Extra order information added by plugins"
@@ -477,13 +550,15 @@ msgstr "Bloco de cliente e endereços"
 
 #: wc-multimail/includes/registry.php:157
 msgid "Additional content set in the WooCommerce email settings"
-msgstr "Conteúdo adicional definido nas configurações de e-mail do WooCommerce"
+msgstr ""
+"Conteúdo adicional definido nas configurações de e-mail do WooCommerce"
 
 #: wc-multimail/includes/registry.php:166
 msgid "Processing"
 msgstr "Processando"
 
-#: wc-multimail/includes/registry.php:222 wc-multimail/includes/registry.php:312
+#: wc-multimail/includes/registry.php:222
+#: wc-multimail/includes/registry.php:312
 msgid "Address to set the password"
 msgstr "Endereço para definir a senha"
 
@@ -499,7 +574,8 @@ msgstr "Endereço da página Minha conta"
 msgid "Your account on {site_name}"
 msgstr "Sua conta em {site_name}"
 
-#: wc-multimail/includes/registry.php:232 wc-multimail/includes/registry.php:244
+#: wc-multimail/includes/registry.php:232
+#: wc-multimail/includes/registry.php:244
 msgid "Hi {user_login},"
 msgstr "Olá, {user_login},"
 
@@ -515,7 +591,8 @@ msgstr "Defina sua nova senha"
 msgid "Go to my account"
 msgstr "Ir para minha conta"
 
-#: wc-multimail/includes/registry.php:238 wc-multimail/includes/registry.php:292
+#: wc-multimail/includes/registry.php:238
+#: wc-multimail/includes/registry.php:292
 msgid "Password reset address"
 msgstr "Endereço para redefinir a senha"
 
@@ -524,10 +601,16 @@ msgid "Password reset for {site_name}"
 msgstr "Redefinição de senha em {site_name}"
 
 #: wc-multimail/includes/registry.php:245
-msgid "Someone asked to reset the password for your account. If this was not you, ignore this email."
-msgstr "Alguém pediu para redefinir a senha da sua conta. Se não foi você, ignore este e-mail."
+msgid ""
+"Someone asked to reset the password for your account. If this was not you, "
+"ignore this email."
+msgstr ""
+"Alguém pediu para redefinir a senha da sua conta. Se não foi você, ignore "
+"este e-mail."
 
-#: wc-multimail/includes/registry.php:246 wc-multimail/includes/registry.php:302 wc-multimail/includes/registry.php:474
+#: wc-multimail/includes/registry.php:246
+#: wc-multimail/includes/registry.php:302
+#: wc-multimail/includes/registry.php:474
 msgid "Choose a new password"
 msgstr "Escolha uma nova senha"
 
@@ -564,8 +647,11 @@ msgid "Password reset (WordPress login screen)"
 msgstr "Redefinição de senha (tela de login do WordPress)"
 
 #: wc-multimail/includes/registry.php:288
-msgid "Sent when someone asks for a password reset on the WordPress login screen."
-msgstr "Enviado quando alguém pede a redefinição de senha na tela de login do WordPress."
+msgid ""
+"Sent when someone asks for a password reset on the WordPress login screen."
+msgstr ""
+"Enviado quando alguém pede a redefinição de senha na tela de login do "
+"WordPress."
 
 #: wc-multimail/includes/registry.php:293
 msgid "IP address that asked for the reset"
@@ -575,21 +661,31 @@ msgstr "Endereço IP que pediu a redefinição"
 msgid "[{site_name}] Password reset"
 msgstr "[{site_name}] Redefinição de senha"
 
-#: wc-multimail/includes/registry.php:300 wc-multimail/includes/registry.php:345 wc-multimail/includes/registry.php:363
+#: wc-multimail/includes/registry.php:300
+#: wc-multimail/includes/registry.php:345
+#: wc-multimail/includes/registry.php:363
 msgid "Hi {display_name},"
 msgstr "Olá, {display_name},"
 
 #: wc-multimail/includes/registry.php:301
-msgid "Someone asked to reset the password for {user_login}. If this was not you, ignore this email."
-msgstr "Alguém pediu para redefinir a senha de {user_login}. Se não foi você, ignore este e-mail."
+msgid ""
+"Someone asked to reset the password for {user_login}. If this was not you, "
+"ignore this email."
+msgstr ""
+"Alguém pediu para redefinir a senha de {user_login}. Se não foi você, ignore"
+" este e-mail."
 
 #: wc-multimail/includes/registry.php:307
 msgid "New user welcome"
 msgstr "Boas-vindas a novo usuário"
 
 #: wc-multimail/includes/registry.php:308
-msgid "Sent to a user created from the dashboard or by a plugin that uses the WordPress notification."
-msgstr "Enviado a um usuário criado pelo painel ou por um plugin que usa a notificação do WordPress."
+msgid ""
+"Sent to a user created from the dashboard or by a plugin that uses the "
+"WordPress notification."
+msgstr ""
+"Enviado a um usuário criado pelo painel ou por um plugin que usa a "
+"notificação do WordPress."
 
 #: wc-multimail/includes/registry.php:313
 msgid "Login address"
@@ -631,7 +727,8 @@ msgstr "Aviso de senha alterada"
 msgid "Sent to a user after their password changes."
 msgstr "Enviado a um usuário depois que a senha dele muda."
 
-#: wc-multimail/includes/registry.php:341 wc-multimail/includes/registry.php:356
+#: wc-multimail/includes/registry.php:341
+#: wc-multimail/includes/registry.php:356
 msgid "Site administrator email"
 msgstr "E-mail do administrador do site"
 
@@ -640,8 +737,12 @@ msgid "[{site_name}] Your password was changed"
 msgstr "[{site_name}] Sua senha foi alterada"
 
 #: wc-multimail/includes/registry.php:346
-msgid "The password for {user_login} was changed. If you did not do this, contact {admin_email}."
-msgstr "A senha de {user_login} foi alterada. Se não foi você, entre em contato com {admin_email}."
+msgid ""
+"The password for {user_login} was changed. If you did not do this, contact "
+"{admin_email}."
+msgstr ""
+"A senha de {user_login} foi alterada. Se não foi você, entre em contato com "
+"{admin_email}."
 
 #: wc-multimail/includes/registry.php:351
 msgid "Email address changed notice"
@@ -660,8 +761,12 @@ msgid "[{site_name}] Your email address was changed"
 msgstr "[{site_name}] Seu e-mail foi alterado"
 
 #: wc-multimail/includes/registry.php:364
-msgid "The email address for your account is now {new_email}. If you did not do this, contact {admin_email}."
-msgstr "O e-mail da sua conta agora é {new_email}. Se não foi você, entre em contato com {admin_email}."
+msgid ""
+"The email address for your account is now {new_email}. If you did not do "
+"this, contact {admin_email}."
+msgstr ""
+"O e-mail da sua conta agora é {new_email}. Se não foi você, entre em contato"
+" com {admin_email}."
 
 #: wc-multimail/includes/registry.php:369
 msgid "Password changed notice to administrator"
@@ -716,8 +821,12 @@ msgid "New comment or review notice"
 msgstr "Aviso de novo comentário ou avaliação"
 
 #: wc-multimail/includes/registry.php:400
-msgid "Sent to the author of a page or product when a comment or review is published."
-msgstr "Enviado ao autor de uma página ou produto quando um comentário ou avaliação é publicado."
+msgid ""
+"Sent to the author of a page or product when a comment or review is "
+"published."
+msgstr ""
+"Enviado ao autor de uma página ou produto quando um comentário ou avaliação "
+"é publicado."
 
 #: wc-multimail/includes/registry.php:404
 msgid "[{site_name}] New comment on \"{post_title}\""
@@ -737,15 +846,20 @@ msgstr "Comentário ou avaliação aguardando aprovação"
 
 #: wc-multimail/includes/registry.php:411
 msgid "Sent to the administrator when a comment or review needs moderation."
-msgstr "Enviado ao administrador quando um comentário ou avaliação precisa de moderação."
+msgstr ""
+"Enviado ao administrador quando um comentário ou avaliação precisa de "
+"moderação."
 
 #: wc-multimail/includes/registry.php:415
 msgid "[{site_name}] Please moderate: \"{post_title}\""
 msgstr "[{site_name}] Moderação pendente: \"{post_title}\""
 
 #: wc-multimail/includes/registry.php:416
-msgid "{comment_author} left a comment on \"{post_title}\" that waits for approval:"
-msgstr "{comment_author} deixou um comentário em \"{post_title}\" que aguarda aprovação:"
+msgid ""
+"{comment_author} left a comment on \"{post_title}\" that waits for approval:"
+msgstr ""
+"{comment_author} deixou um comentário em \"{post_title}\" que aguarda "
+"aprovação:"
 
 #: wc-multimail/includes/registry.php:416
 msgid "Moderate comments"
@@ -756,14 +870,20 @@ msgid "Login confirmation code"
 msgstr "Código de confirmação de login"
 
 #: wc-multimail/includes/registry.php:441
-msgid "Code sent when a user signs in with the email provider of the Two Factor plugin."
-msgstr "Código enviado quando um usuário entra usando o provedor de e-mail do plugin Two Factor."
+msgid ""
+"Code sent when a user signs in with the email provider of the Two Factor "
+"plugin."
+msgstr ""
+"Código enviado quando um usuário entra usando o provedor de e-mail do plugin"
+" Two Factor."
 
-#: wc-multimail/includes/registry.php:445 wc-multimail/includes/registry.php:503
+#: wc-multimail/includes/registry.php:445
+#: wc-multimail/includes/registry.php:503
 msgid "Verification code"
 msgstr "Código de verificação"
 
-#: wc-multimail/includes/registry.php:446 wc-multimail/includes/registry.php:504
+#: wc-multimail/includes/registry.php:446
+#: wc-multimail/includes/registry.php:504
 msgid "Minutes until the code expires"
 msgstr "Minutos até o código expirar"
 
@@ -779,12 +899,14 @@ msgstr "[{site_name}] Código de confirmação de login"
 msgid "Enter this code to finish signing in:"
 msgstr "Digite este código para concluir o login:"
 
-#: wc-multimail/includes/registry.php:457 wc-multimail/includes/registry.php:538
+#: wc-multimail/includes/registry.php:457
+#: wc-multimail/includes/registry.php:538
 msgid "This code expires in {ttl_minutes} minutes."
 msgstr "Este código expira em {ttl_minutes} minutos."
 
 #: wc-multimail/includes/registry.php:458
-msgid "Sign in from IP {ip_address}. If this was not you, change your password."
+msgid ""
+"Sign in from IP {ip_address}. If this was not you, change your password."
 msgstr "Login a partir do IP {ip_address}. Se não foi você, altere sua senha."
 
 #: wc-multimail/includes/registry.php:463
@@ -792,8 +914,12 @@ msgid "Compromised password notice to user"
 msgstr "Aviso de senha comprometida ao usuário"
 
 #: wc-multimail/includes/registry.php:464
-msgid "Sent to a user whose password was reset after repeated failed second factor attempts."
-msgstr "Enviado a um usuário cuja senha foi redefinida após várias tentativas falhas do segundo fator."
+msgid ""
+"Sent to a user whose password was reset after repeated failed second factor "
+"attempts."
+msgstr ""
+"Enviado a um usuário cuja senha foi redefinida após várias tentativas falhas"
+" do segundo fator."
 
 #: wc-multimail/includes/registry.php:468
 msgid "Password reset page address"
@@ -804,8 +930,11 @@ msgid "Your password was compromised and has been reset"
 msgstr "Sua senha foi comprometida e foi redefinida"
 
 #: wc-multimail/includes/registry.php:472
-msgid "Hi {display_name}, we detected many failed sign in attempts on your account."
-msgstr "Olá, {display_name}, detectamos muitas tentativas de login falhas na sua conta."
+msgid ""
+"Hi {display_name}, we detected many failed sign in attempts on your account."
+msgstr ""
+"Olá, {display_name}, detectamos muitas tentativas de login falhas na sua "
+"conta."
 
 #: wc-multimail/includes/registry.php:473
 msgid "Your password was reset to protect the account."
@@ -816,16 +945,24 @@ msgid "Compromised password notice to administrator"
 msgstr "Aviso de senha comprometida ao administrador"
 
 #: wc-multimail/includes/registry.php:480
-msgid "Sent to the site administrator when a user password is reset for being compromised."
-msgstr "Enviado ao administrador do site quando a senha de um usuário é redefinida por estar comprometida."
+msgid ""
+"Sent to the site administrator when a user password is reset for being "
+"compromised."
+msgstr ""
+"Enviado ao administrador do site quando a senha de um usuário é redefinida "
+"por estar comprometida."
 
 #: wc-multimail/includes/registry.php:484
 msgid "Compromised password for {user_login} has been reset"
 msgstr "A senha comprometida de {user_login} foi redefinida"
 
 #: wc-multimail/includes/registry.php:485
-msgid "Many failed second factor attempts were detected for {user_login}. The password was reset."
-msgstr "Foram detectadas muitas tentativas falhas do segundo fator para {user_login}. A senha foi redefinida."
+msgid ""
+"Many failed second factor attempts were detected for {user_login}. The "
+"password was reset."
+msgstr ""
+"Foram detectadas muitas tentativas falhas do segundo fator para "
+"{user_login}. A senha foi redefinida."
 
 #: wc-multimail/includes/registry.php:501
 msgid "Email address receiving the code"
@@ -853,7 +990,8 @@ msgstr "Código de verificação do checkout"
 
 #: wc-multimail/includes/registry.php:519
 msgid "Code sent to confirm an email address before a checkout is placed."
-msgstr "Código enviado para confirmar um e-mail antes de finalizar uma compra."
+msgstr ""
+"Código enviado para confirmar um e-mail antes de finalizar uma compra."
 
 #: wc-multimail/includes/registry.php:535
 msgid "[{site_name}] Your verification code"
@@ -867,3 +1005,84 @@ msgstr "Seu código de verificação é:"
 msgid "Sent to {email}"
 msgstr "Enviado para {email}"
 
+msgid "Attempted, no result"
+msgstr "Tentativa, sem resultado"
+
+msgid "Sent"
+msgstr "Enviado"
+
+msgid "Failed"
+msgstr "Falhou"
+
+msgid "Not sent: an email filter handled this message before sending."
+msgstr "Não enviado: um filtro de e-mail tratou esta mensagem antes do envio."
+
+msgid "Send log"
+msgstr "Log de envios"
+
+msgid "Log settings saved."
+msgstr "Configurações do log salvas."
+
+msgid "Log cleared."
+msgstr "Log limpo."
+
+msgid ""
+"Every email the site asked WordPress to send, with the outcome. An entry "
+"stuck on \"Attempted, no result\" means sending never finished. No entry at "
+"all means the site never tried to send it. Email bodies are not stored."
+msgstr ""
+"Todo e-mail que o site pediu ao WordPress para enviar, com o resultado. Uma "
+"entrada parada em \"Tentativa, sem resultado\" indica que o envio não "
+"terminou. Nenhuma entrada indica que o site nunca tentou enviar. Os "
+"conteúdos dos e-mails não são armazenados."
+
+msgid "All statuses"
+msgstr "Todos os status"
+
+msgid "Recipient or subject"
+msgstr "Destinatário ou assunto"
+
+msgid "Filter"
+msgstr "Filtrar"
+
+msgid "No entries."
+msgstr "Nenhuma entrada."
+
+msgid "Time"
+msgstr "Hora"
+
+msgid "Recipient"
+msgstr "Destinatário"
+
+msgid "Details"
+msgstr "Detalhes"
+
+msgid "Server reply: %s"
+msgstr "Resposta do servidor: %s"
+
+msgid "Message ID: %s"
+msgstr "ID da mensagem: %s"
+
+msgid "Email: %s"
+msgstr "E-mail: %s"
+
+msgid "Log settings"
+msgstr "Configurações do log"
+
+msgid "Record attempts"
+msgstr "Registrar tentativas"
+
+msgid "Log every email the site tries to send"
+msgstr "Registrar todo e-mail que o site tentar enviar"
+
+msgid "Keep entries for (days)"
+msgstr "Manter entradas por (dias)"
+
+msgid "Keep at most (entries)"
+msgstr "Manter no máximo (entradas)"
+
+msgid "Save log settings"
+msgstr "Salvar configurações do log"
+
+msgid "Clear log"
+msgstr "Limpar log"

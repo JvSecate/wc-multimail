@@ -146,7 +146,7 @@ function wc_multimail_render_settings_page() {
 	}
 
 	$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'emails'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-	if ( ! in_array( $tab, array( 'emails', 'sender', 'detected' ), true ) ) {
+	if ( ! in_array( $tab, array( 'emails', 'sender', 'detected', 'log' ), true ) ) {
 		$tab = 'emails';
 	}
 
@@ -160,6 +160,7 @@ function wc_multimail_render_settings_page() {
 				<a class="nav-tab <?php echo 'emails' === $tab ? 'nav-tab-active' : ''; ?>" href="<?php echo esc_url( wc_multimail_admin_url() ); ?>"><?php esc_html_e( 'Emails', 'wc-multimail' ); ?></a>
 				<a class="nav-tab <?php echo 'sender' === $tab ? 'nav-tab-active' : ''; ?>" href="<?php echo esc_url( wc_multimail_admin_url( array( 'tab' => 'sender' ) ) ); ?>"><?php esc_html_e( 'Sender', 'wc-multimail' ); ?></a>
 				<a class="nav-tab <?php echo 'detected' === $tab ? 'nav-tab-active' : ''; ?>" href="<?php echo esc_url( wc_multimail_admin_url( array( 'tab' => 'detected' ) ) ); ?>"><?php esc_html_e( 'Other emails detected', 'wc-multimail' ); ?></a>
+				<a class="nav-tab <?php echo 'log' === $tab ? 'nav-tab-active' : ''; ?>" href="<?php echo esc_url( wc_multimail_admin_url( array( 'tab' => 'log' ) ) ); ?>"><?php esc_html_e( 'Send log', 'wc-multimail' ); ?></a>
 			</nav>
 		<?php endif; ?>
 
@@ -170,6 +171,8 @@ function wc_multimail_render_settings_page() {
 			wc_multimail_render_edit_page( $email_id );
 		} elseif ( 'sender' === $tab ) {
 			wc_multimail_render_sender_tab();
+		} elseif ( 'log' === $tab ) {
+			wc_multimail_render_log_tab();
 		} elseif ( 'detected' === $tab ) {
 			wc_multimail_render_detected_tab();
 		} else {
@@ -186,6 +189,8 @@ function wc_multimail_render_notices() {
 	$messages = array(
 		'saved'         => array( 'success', __( 'Email saved.', 'wc-multimail' ) ),
 		'reset'         => array( 'success', __( 'The original email will be used again.', 'wc-multimail' ) ),
+		'log_saved'     => array( 'success', __( 'Log settings saved.', 'wc-multimail' ) ),
+		'log_cleared'   => array( 'success', __( 'Log cleared.', 'wc-multimail' ) ),
 		'invalid_email' => array( 'warning', __( 'The sender address was not valid and was not changed. The rest was saved.', 'wc-multimail' ) ),
 	);
 
