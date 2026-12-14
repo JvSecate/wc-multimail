@@ -138,6 +138,11 @@ function wc_multimail_woo_runtime_vars( $email ) {
 		if ( isset( $email->customer_note ) && is_string( $email->customer_note ) ) {
 			$vars['note'] = $email->customer_note;
 		}
+
+		if ( isset( $email->tracking_code ) && is_string( $email->tracking_code ) ) {
+			$vars['tracking_code'] = $email->tracking_code;
+			$vars['tracking_url']  = isset( $email->tracking_url ) ? (string) $email->tracking_url : '';
+		}
 	} elseif ( $object instanceof WP_User ) {
 		$vars += wc_multimail_user_vars( $object );
 		$vars['my_account_url']   = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : '';

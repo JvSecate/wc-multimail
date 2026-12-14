@@ -1086,3 +1086,21 @@ msgstr "Salvar configurações do log"
 
 msgid "Clear log"
 msgstr "Limpar log"
+
+msgid "Your order #{order_number} is on its way"
+msgstr "Seu pedido #{order_number} está a caminho"
+
+msgid "Your order #{order_number} has been shipped. Use the code below to follow the delivery."
+msgstr "Seu pedido #{order_number} foi enviado. Use o código abaixo para acompanhar a entrega."
+
+msgid "Tracking code:"
+msgstr "Código de rastreio:"
+
+msgid "Track my order"
+msgstr "Rastrear meu pedido"
+
+msgid "Tracking code"
+msgstr "Código de rastreio"
+
+msgid "Tracking page address"
+msgstr "Endereço da página de rastreio"

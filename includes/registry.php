@@ -254,7 +254,21 @@ function wc_multimail_woo_definitions() {
 				$def['sample']['note']       = __( 'Your order left our warehouse.', 'wc-multimail' );
 			}
 
-			if ( $customer ) {
+			if ( 'customer_tracking_code' === $id ) {
+				$def['placeholders']['tracking_code'] = __( 'Tracking code', 'wc-multimail' );
+				$def['placeholders']['tracking_url']  = __( 'Tracking page address', 'wc-multimail' );
+				$def['sample']['tracking_code']       = 'IME-1234567890123';
+				$def['sample']['tracking_url']        = 'https://melhorrastreio.com.br/rastreio/IME-1234567890123';
+			}
+
+			if ( 'customer_tracking_code' === $id ) {
+				$def['starter_subject'] = __( 'Your order #{order_number} is on its way', 'wc-multimail' );
+				$def['starter_body']    = '<p>' . __( 'Hi {billing_first_name},', 'wc-multimail' ) . '</p>'
+					. '<p>' . __( 'Your order #{order_number} has been shipped. Use the code below to follow the delivery.', 'wc-multimail' ) . '</p>'
+					. '<p><strong>' . __( 'Tracking code:', 'wc-multimail' ) . '</strong> {tracking_code}</p>'
+					. '<p><a href="{tracking_url}">' . __( 'Track my order', 'wc-multimail' ) . '</a></p>'
+					. '{order_details}{additional_content}';
+			} elseif ( $customer ) {
 				$def['starter_subject'] = __( 'Update on your order #{order_number}', 'wc-multimail' );
 				$def['starter_body']    = '<p>' . __( 'Hi {billing_first_name},', 'wc-multimail' ) . '</p>'
 					. '<p>' . __( 'Here are the details of your order #{order_number}.', 'wc-multimail' ) . '</p>'
@@ -607,8 +621,16 @@ function wc_multimail_override_defaults() {
 
 function wc_multimail_get_override( $id ) {
 	$settings = wc_multimail_get_settings();
-	$row      = isset( $settings['emails'][ $id ] ) && is_array( $settings['emails'][ $id ] ) ? $settings['emails'][ $id ] : array();
-	return wp_parse_args( $row, wc_multimail_override_defaults() );
+	$has_row  = isset( $settings['emails'][ $id ] ) && is_array( $settings['emails'][ $id ] );
+	$row      = $has_row ? $settings['emails'][ $id ] : array();
+	$defaults = wc_multimail_override_defaults();
+
+	// Emails listed here start switched off until their settings are saved.
+	if ( ! $has_row && in_array( $id, (array) apply_filters( 'wc_multimail_default_disabled_emails', array() ), true ) ) {
+		$defaults['disabled'] = '1';
+	}
+
+	return wp_parse_args( $row, $defaults );
 }
 
 function wc_multimail_override_is_active( $override ) {
