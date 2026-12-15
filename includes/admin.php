@@ -421,6 +421,7 @@ function wc_multimail_render_edit_page( $email_id ) {
 						<?php endif; ?>
 						<button type="button" class="button" id="wc-multimail-starter"
 							data-subject="<?php echo esc_attr( $definition['starter_subject'] ); ?>"
+							data-layout="<?php echo esc_attr( $definition['starter_layout'] ); ?>"
 							data-body="<?php echo esc_attr( $definition['starter_body'] ); ?>"><?php esc_html_e( 'Insert starter template', 'wc-multimail' ); ?></button>
 					</p>
 					<?php if ( ! current_user_can( 'unfiltered_html' ) ) : ?>

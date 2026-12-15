@@ -1104,3 +1104,12 @@ msgstr "Código de rastreio"
 
 msgid "Tracking page address"
 msgstr "Endereço da página de rastreio"
+
+msgid "Track your order"
+msgstr "Acompanhe seu pedido"
+
+msgid "Email sent automatically to {billing_email}."
+msgstr "E-mail enviado automaticamente para {billing_email}."
+
+msgid "Please do not reply to this message."
+msgstr "Por favor, não responda a esta mensagem."

@@ -1009,3 +1009,12 @@ msgstr ""
 
 msgid "Clear log"
 msgstr ""
+
+msgid "Track your order"
+msgstr ""
+
+msgid "Email sent automatically to {billing_email}."
+msgstr ""
+
+msgid "Please do not reply to this message."
+msgstr ""

@@ -118,6 +118,10 @@
 
 		$( '#wc-multimail-subject' ).val( $( this ).data( 'subject' ) );
 		setBody( String( $( this ).data( 'body' ) ) );
+
+		if ( $( this ).data( 'layout' ) ) {
+			$( '#wc-multimail-layout' ).val( String( $( this ).data( 'layout' ) ) ).trigger( 'change' );
+		}
 	} );
 
 	$( '#wc-multimail-load-current' ).on( 'click', function () {

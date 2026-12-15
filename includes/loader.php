@@ -67,6 +67,15 @@ function wc_multimail_load_woo_email( $id ) {
 			$email->recipient    = $order->get_billing_email();
 			$email->customer_note = __( 'Sample note.', 'wc-multimail' );
 
+			if ( 'customer_tracking_code' === $id ) {
+				$code = (string) $order->get_meta( '_tracking_code' );
+				if ( '' === $code ) {
+					$code = 'IME-1234567890123';
+				}
+				$email->tracking_code = $code;
+				$email->tracking_url  = function_exists( 'order_rest_fields_tracking_url' ) ? order_rest_fields_tracking_url( $code ) : 'https://melhorrastreio.com.br/rastreio/' . rawurlencode( $code );
+			}
+
 			$email->placeholders = array_merge(
 				is_array( $email->placeholders ) ? $email->placeholders : array(),
 				array(

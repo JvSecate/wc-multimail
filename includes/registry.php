@@ -123,6 +123,7 @@ function wc_multimail_define( $args ) {
 			'available'       => true,
 			'starter_subject' => '',
 			'starter_body'    => '',
+			'starter_layout'  => '',
 			'heading'         => '',
 			'can_load'        => false,
 		)
@@ -182,6 +183,34 @@ function wc_multimail_woo_order_sample() {
 
 function wc_multimail_woo_order_raw() {
 	return array( 'order_details', 'order_meta', 'customer_details', 'additional_content' );
+}
+
+function wc_multimail_tracking_starter_body() {
+	$font  = 'Montserrat,Arial,Helvetica,sans-serif';
+	$muted = '#847666';
+
+	return '<div style="margin:0;padding:0;background:#f6f5f3;font-family:' . $font . ';color:#201d19;">'
+		. '<div style="max-width:600px;margin:0 auto;padding:32px 16px;">'
+		. '<div style="background:#ffffff;border:1px solid #d9d4ce;border-top:4px solid #5a524c;">'
+		. '<div style="padding:28px 28px 20px;border-bottom:1px solid #eceae7;">'
+		. '<p style="margin:0 0 8px;font-size:12px;line-height:1.5;color:' . $muted . ';letter-spacing:2px;text-transform:uppercase;">{site_name}</p>'
+		. '<h1 style="margin:0;font-size:24px;line-height:1.25;font-weight:600;color:#201d19;">' . __( 'Track your order', 'wc-multimail' ) . '</h1>'
+		. '</div>'
+		. '<div style="padding:28px;">'
+		. '<p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#3b3631;">' . __( 'Hi {billing_first_name},', 'wc-multimail' ) . ' ' . __( 'Your order #{order_number} has been shipped. Use the code below to follow the delivery.', 'wc-multimail' ) . '</p>'
+		. '<div style="margin:0 0 20px;padding:16px;background:#f6f5f3;border:1px solid #d9d4ce;text-align:center;">'
+		. '<p style="margin:0 0 6px;font-size:12px;line-height:1.5;color:' . $muted . ';letter-spacing:2px;text-transform:uppercase;">' . __( 'Tracking code', 'wc-multimail' ) . '</p>'
+		. '<p style="margin:0;font-size:20px;line-height:1.4;font-weight:600;letter-spacing:1px;color:#201d19;">{tracking_code}</p>'
+		. '</div>'
+		. '<p style="margin:0 0 24px;text-align:center;"><a href="{tracking_url}" style="display:inline-block;padding:14px 28px;background:#5a524c;color:#ffffff;text-decoration:none;font-size:14px;font-weight:600;letter-spacing:1px;">' . __( 'Track my order', 'wc-multimail' ) . '</a></p>'
+		. '<div style="margin:0 0 20px;">{order_details}</div>{additional_content}'
+		. '</div>'
+		. '</div>'
+		. '<p style="margin:16px 0 0;text-align:center;font-size:12px;line-height:1.5;color:' . $muted . ';">'
+		. '<strong style="color:#201d19;">{site_name}</strong><br>{store_address}<br><br>'
+		. __( 'Email sent automatically to {billing_email}.', 'wc-multimail' ) . '<br>' . __( 'Please do not reply to this message.', 'wc-multimail' ) . '</p>'
+		. '</div>'
+		. '</div>';
 }
 
 function wc_multimail_woo_definitions() {
@@ -263,11 +292,8 @@ function wc_multimail_woo_definitions() {
 
 			if ( 'customer_tracking_code' === $id ) {
 				$def['starter_subject'] = __( 'Your order #{order_number} is on its way', 'wc-multimail' );
-				$def['starter_body']    = '<p>' . __( 'Hi {billing_first_name},', 'wc-multimail' ) . '</p>'
-					. '<p>' . __( 'Your order #{order_number} has been shipped. Use the code below to follow the delivery.', 'wc-multimail' ) . '</p>'
-					. '<p><strong>' . __( 'Tracking code:', 'wc-multimail' ) . '</strong> {tracking_code}</p>'
-					. '<p><a href="{tracking_url}">' . __( 'Track my order', 'wc-multimail' ) . '</a></p>'
-					. '{order_details}{additional_content}';
+				$def['starter_layout'] = 'plain';
+				$def['starter_body']   = wc_multimail_tracking_starter_body();
 			} elseif ( $customer ) {
 				$def['starter_subject'] = __( 'Update on your order #{order_number}', 'wc-multimail' );
 				$def['starter_body']    = '<p>' . __( 'Hi {billing_first_name},', 'wc-multimail' ) . '</p>'
